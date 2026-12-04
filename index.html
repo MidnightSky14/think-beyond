@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#04060d" />
+    <meta name="theme-color" content="#050607" />
     <title>Think Beyond</title>
   </head>
   <body>
@@ -16,30 +16,43 @@
     <div id="hud">
       <div class="brand">
         <span class="brand-title">THINK BEYOND</span>
-        <span class="brand-sub">Level 1 · Folge dem Licht</span>
+        <span class="brand-sub" id="levelName">Level 1 · Erster Blick</span>
       </div>
 
       <div class="stats">
-        <div class="stat"><span id="crystals">0/5</span><em>Splitter</em></div>
-        <div class="stat"><span id="time">0:00</span><em>Zeit</em></div>
-        <button id="gyroBtn" type="button">Gyro · aus</button>
+        <div class="stat"><span id="falls">0</span><em id="fallsLabel">Stürze</em></div>
+        <div class="stat"><span id="time">0:00</span><em id="timeLabel">Zeit</em></div>
+        <button id="restartBtn" type="button">Neu</button>
       </div>
     </div>
 
-    <div id="sticks" aria-hidden="true">
-      <div class="stick" id="stickL"><div class="nub"></div></div>
-      <div class="stick" id="stickR"><div class="nub"></div></div>
+    <div id="bottomBar">
+      <button id="themeBtn" type="button">☀ Hell</button>
+      <button id="oledBtn" type="button">OLED</button>
     </div>
 
+    <button id="menuBtn" type="button">Menü</button>
+
+    <div id="hint">Ziehen = Blick drehen · Kugel greifen = rollen · Tippen = stoppen</div>
+
+    <div id="toast" class="hidden">TREFFER</div>
+
     <div id="overlay">
-      <h1>THINK BEYOND</h1>
-      <p>
-        Neige die Welt mit deinen beiden Daumen. Linker Daumen kippt vor und
-        zurück, rechter Daumen kippt seitlich. Sammle alle Splitter, dann öffnet
-        sich das Tor.
-      </p>
-      <button id="startBtn" type="button">Starten</button>
-      <small>Am Rechner: WASD oder Pfeiltasten</small>
+      <span class="kicker" id="ovKicker">Perspektive · Physik · Illusion</span>
+      <h1>Think <em>Beyond</em></h1>
+      <p></p>
+      <div id="settings"></div>
+      <div id="menuBtns">
+        <button id="levelsBtn" type="button">Level</button>
+        <button id="startBtn" type="button">Starten</button>
+        <button id="backBtn" type="button" class="hidden">Zurück</button>
+      </div>
+      <span id="menuSelect"></span>
+      <small></small>
+      <div id="langBar">
+        <span class="setLabel" id="langLabel">Sprache</span>
+        <div class="chips" id="langRow"></div>
+      </div>
     </div>
 
     <script type="module" src="/src/main.js"></script>
