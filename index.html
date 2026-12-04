@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#04060d" />
+    <title>Think Beyond</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud">
+      <div class="brand">
+        <span class="brand-title">THINK BEYOND</span>
+        <span class="brand-sub">Level 1 · Folge dem Licht</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span id="crystals">0/5</span><em>Splitter</em></div>
+        <div class="stat"><span id="time">0:00</span><em>Zeit</em></div>
+        <button id="gyroBtn" type="button">Gyro · aus</button>
+      </div>
+    </div>
+
+    <div id="sticks" aria-hidden="true">
+      <div class="stick" id="stickL"><div class="nub"></div></div>
+      <div class="stick" id="stickR"><div class="nub"></div></div>
+    </div>
+
+    <div id="overlay">
+      <h1>THINK BEYOND</h1>
+      <p>
+        Neige die Welt mit deinen beiden Daumen. Linker Daumen kippt vor und
+        zurück, rechter Daumen kippt seitlich. Sammle alle Splitter, dann öffnet
+        sich das Tor.
+      </p>
+      <button id="startBtn" type="button">Starten</button>
+      <small>Am Rechner: WASD oder Pfeiltasten</small>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
