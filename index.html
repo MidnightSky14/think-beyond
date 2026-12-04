@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#050607" />
+    <title>Think Beyond</title>
+    <script type="module" crossorigin src="/think-beyond/assets/index-CfJSBZbw.js"></script>
+    <link rel="stylesheet" crossorigin href="/think-beyond/assets/index-D5MFOj6h.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud">
+      <div class="brand">
+        <span class="brand-title">THINK BEYOND</span>
+        <span class="brand-sub" id="levelName">Level 1 · Erster Blick</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span id="falls">0</span><em id="fallsLabel">Stürze</em></div>
+        <div class="stat"><span id="time">0:00</span><em id="timeLabel">Zeit</em></div>
+        <button id="restartBtn" type="button">Neu</button>
+      </div>
+    </div>
+
+    <div id="bottomBar">
+      <button id="themeBtn" type="button">☀ Hell</button>
+      <button id="oledBtn" type="button">OLED</button>
+    </div>
+
+    <button id="menuBtn" type="button">Menü</button>
+
+    <div id="hint">Ziehen = Blick drehen · Kugel greifen = rollen · Tippen = stoppen</div>
+
+    <div id="toast" class="hidden">TREFFER</div>
+
+    <div id="overlay">
+      <span class="kicker" id="ovKicker">Perspektive · Physik · Illusion</span>
+      <h1>Think <em>Beyond</em></h1>
+      <p></p>
+      <div id="settings"></div>
+      <div id="menuBtns">
+        <button id="levelsBtn" type="button">Level</button>
+        <button id="startBtn" type="button">Starten</button>
+        <button id="backBtn" type="button" class="hidden">Zurück</button>
+      </div>
+      <span id="menuSelect"></span>
+      <small></small>
+      <div id="langBar">
+        <span class="setLabel" id="langLabel">Sprache</span>
+        <div class="chips" id="langRow"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
