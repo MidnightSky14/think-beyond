@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
   <head>
     <meta charset="utf-8" />
@@ -6,56 +6,42 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#050607" />
-    <title>Think Beyond</title>
-    <script type="module" crossorigin src="/think-beyond/assets/index-CfJSBZbw.js"></script>
-    <link rel="stylesheet" crossorigin href="/think-beyond/assets/index-D5MFOj6h.css">
+    <meta name="theme-color" content="#05070F" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="data:," />
+    <title>Illusion Bowling</title>
+    <link rel="stylesheet" href="./style.css?v=neon2" />
   </head>
   <body>
-    <div id="app"></div>
+    <canvas id="c"></canvas>
 
-    <div id="hud">
-      <div class="brand">
-        <span class="brand-title">THINK BEYOND</span>
-        <span class="brand-sub" id="levelName">Level 1 · Erster Blick</span>
+    <!-- HUD: Levelnummer, Hinweis, Nochmal, Ton -->
+    <header id="hud">
+      <div id="lvl">
+        <span id="lvlNum">Level 1 / 5</span>
+        <span id="lvlName">Der Sprung</span>
       </div>
-
-      <div class="stats">
-        <div class="stat"><span id="falls">0</span><em id="fallsLabel">Stürze</em></div>
-        <div class="stat"><span id="time">0:00</span><em id="timeLabel">Zeit</em></div>
-        <button id="restartBtn" type="button">Neu</button>
+      <div id="tools">
+        <button id="hintBtn" type="button">Hinweis</button>
+        <button id="retryBtn" type="button">Nochmal</button>
+        <button id="muteBtn" type="button" aria-pressed="false">Ton an</button>
       </div>
-    </div>
+    </header>
 
-    <div id="bottomBar">
-      <button id="themeBtn" type="button">☀ Hell</button>
-      <button id="oledBtn" type="button">OLED</button>
-    </div>
+    <p id="tip">Ziehen dreht die Struktur · Kugel antippen lässt sie rollen</p>
 
-    <button id="menuBtn" type="button">Menü</button>
-
-    <div id="hint">Ziehen = Blick drehen · Kugel greifen = rollen · Tippen = stoppen</div>
-
-    <div id="toast" class="hidden">TREFFER</div>
-
-    <div id="overlay">
-      <span class="kicker" id="ovKicker">Perspektive · Physik · Illusion</span>
-      <h1>Think <em>Beyond</em></h1>
-      <p></p>
-      <div id="settings"></div>
-      <div id="menuBtns">
-        <button id="levelsBtn" type="button">Level</button>
-        <button id="startBtn" type="button">Starten</button>
-        <button id="backBtn" type="button" class="hidden">Zurück</button>
-      </div>
-      <span id="menuSelect"></span>
-      <small></small>
-      <div id="langBar">
-        <span class="setLabel" id="langLabel">Sprache</span>
-        <div class="chips" id="langRow"></div>
+    <!-- Overlay für Sieg / Fehlversuch -->
+    <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+      <div class="card">
+        <h2 id="ovTitle">Level geschafft</h2>
+        <p id="ovText">Der Pin ist gefallen.</p>
+        <button id="ovBtn" type="button">Weiter</button>
       </div>
     </div>
 
+    <script type="importmap">
+      { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+    </script>
+    <script type="module" src="./main.js?v=neon2"></script>
   </body>
 </html>
