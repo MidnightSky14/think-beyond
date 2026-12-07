@@ -153,6 +153,7 @@ button:focus-visible {
 #overlay {
   position: fixed;
   inset: 0;
+  z-index: 10;
   display: grid;
   place-items: center;
   padding: 24px;
@@ -227,6 +228,7 @@ button:focus-visible {
 #menu {
   position: fixed;
   inset: 0;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
