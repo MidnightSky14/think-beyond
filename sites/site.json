@@ -1,0 +1,7 @@
+{
+  "name": "Illusion Bowling",
+  "siteId": "2a9fb582-3d17-4bfe-9a52-6bd96c14ed72",
+  "production": "https://illusion-bowling-u9h5mm.freebuff.site",
+  "preview": "https://illusion-bowling-u9h5mm-preview.freebuff.site",
+  "manifest": "../deploy.json"
+}
