@@ -1,6 +1,7 @@
-# Erzeugt die PNG-Varianten des Ball-Logos (Favicon 32 px, Apple-Touch 180 px)
-# ohne externe Bildbibliothek: weiches Rendering mit Supersampling + eigenem
-# PNG-Encoder. Optik entspricht dem Ball aus main.js (magenta glühende Kugel).
+# Erzeugt die Icon-Dateien des Ball-Logos ohne externe Bildbibliothek:
+#   icon-32.png / icon-180.png  – Favicon-Fallback und Apple-Touch-Icon
+#   favicon.ico                 – klassisches Icon (16/32/48 px) für Safari u. a.
+# Optik entspricht dem Ball aus main.js (magenta glühende Kugel).
 import math
 import struct
 import zlib
@@ -77,25 +78,61 @@ def render(size, ss=3):
     return rows
 
 
-def write_png(path, size, rows):
+def _chunk(tag, data):
+    return (
+        struct.pack(">I", len(data))
+        + tag
+        + data
+        + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+    )
+
+
+def png_bytes(size, rows):
+    """RGB-PNG als Bytes (für Dateien und als Inhalt im ICO)."""
     raw = b"".join(b"\x00" + bytes(r) for r in rows)
-
-    def chunk(tag, data):
-        return (
-            struct.pack(">I", len(data))
-            + tag
-            + data
-            + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-        )
-
     ihdr = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + _chunk(b"IHDR", ihdr)
+        + _chunk(b"IDAT", zlib.compress(raw, 9))
+        + _chunk(b"IEND", b"")
+    )
+
+
+def write_png(path, size, rows):
     with open(path, "wb") as fh:
-        fh.write(b"\x89PNG\r\n\x1a\n")
-        fh.write(chunk(b"IHDR", ihdr))
-        fh.write(chunk(b"IDAT", zlib.compress(raw, 9)))
-        fh.write(chunk(b"IEND", b""))
+        fh.write(png_bytes(size, rows))
 
 
-for size, supersample, name in ((32, 4, "icon-32.png"), (180, 3, "icon-180.png")):
-    write_png(name, size, render(size, supersample))
-    print("geschrieben:", name, size, "px")
+def write_ico(path, images):
+    """images: Liste von (size, png_bytes). PNG-Inhalte sind im ICO erlaubt."""
+    header = struct.pack("<HHH", 0, 1, len(images))
+    entries = b""
+    blobs = b""
+    offset = 6 + 16 * len(images)
+    for size, data in images:
+        entries += struct.pack(
+            "<BBBBHHII",
+            size if size < 256 else 0,  # Breite
+            size if size < 256 else 0,  # Höhe
+            0,  # Farbanzahl (0 = volle Palette)
+            0,  # reserviert
+            1,  # Ebenen
+            32,  # Bit pro Pixel
+            len(data),
+            offset,
+        )
+        blobs += data
+        offset += len(data)
+    with open(path, "wb") as fh:
+        fh.write(header + entries + blobs)
+
+
+if __name__ == "__main__":
+    write_png("icon-32.png", 32, render(32, 4))
+    write_png("icon-180.png", 180, render(180, 3))
+    write_ico(
+        "favicon.ico",
+        [(16, png_bytes(16, render(16, 6))), (32, png_bytes(32, render(32, 4))), (48, png_bytes(48, render(48, 4)))],
+    )
+    print("geschrieben: icon-32.png, icon-180.png, favicon.ico")
