@@ -958,6 +958,84 @@ muteBtn.addEventListener("click", () => {
   muteBtn.setAttribute("aria-pressed", String(Sfx.muted));
 });
 
+/* ------------------------------- Menü (ehemalige Think-Beyond-Startseite) */
+
+const menuEl = document.getElementById("menu");
+const menuLevels = document.getElementById("menuLevels");
+const levelRow = document.getElementById("levelRow");
+const menuSelect = document.getElementById("menuSelect");
+const startBtn = document.getElementById("startBtn");
+const levelsBtn = document.getElementById("levelsBtn");
+const backBtn = document.getElementById("backBtn");
+const menuBtn = document.getElementById("menuBtn");
+
+let selectedLevel = 0;
+
+/** Level-Chips wie im alten Menü: Nummer + Name, aktuelles Level markiert. */
+function renderLevelChips() {
+  levelRow.innerHTML = "";
+  LEVELS.forEach((lv, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (i === selectedLevel ? " active" : "");
+    b.textContent = `${i + 1}. ${lv.name}`;
+    b.addEventListener("click", () => {
+      selectedLevel = i;
+      renderLevelChips();
+      updateMenuSelect();
+    });
+    levelRow.append(b);
+  });
+}
+
+function updateMenuSelect() {
+  menuSelect.textContent = `Level ${selectedLevel + 1} · ${LEVELS[selectedLevel].name}`;
+}
+
+/** Startmenü: Titel, Intro, Level-Button, Starten. */
+function openMenu() {
+  selectedLevel = state.index;
+  menuLevels.classList.add("hidden");
+  levelsBtn.classList.remove("hidden");
+  backBtn.classList.add("hidden");
+  menuSelect.classList.remove("hidden");
+  renderLevelChips();
+  updateMenuSelect();
+  menuEl.classList.remove("hidden");
+}
+
+/** Level-Ansicht: nur die Level-Auswahl, Starten und Zurück. */
+function openLevels() {
+  menuLevels.classList.remove("hidden");
+  levelsBtn.classList.add("hidden");
+  backBtn.classList.remove("hidden");
+  menuSelect.classList.add("hidden");
+  renderLevelChips();
+  menuEl.classList.remove("hidden");
+}
+
+function startSelected() {
+  overlayShown = false;
+  overlay.classList.add("hidden");
+  menuEl.classList.add("hidden");
+  loadLevel(selectedLevel);
+}
+
+startBtn.addEventListener("click", startSelected);
+levelsBtn.addEventListener("click", openLevels);
+backBtn.addEventListener("click", openMenu);
+menuBtn.addEventListener("click", () => {
+  Sfx.init();
+  openMenu();
+});
+
+// Escape öffnet und schließt das Menü (wie auf der alten Startseite)
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (menuEl.classList.contains("hidden")) openMenu();
+  else menuEl.classList.add("hidden");
+});
+
 /* --------------------------------------------- 10. Eingabe & Drehung */
 
 let dragging = false;
@@ -1106,6 +1184,7 @@ camera.updateMatrixWorld();
 resize();
 loadLevel(0);
 resize();
+openMenu(); // Startseite wie früher: erst Menü, dann Spiel
 requestAnimationFrame(frame);
 
 /* Test-Haken: erlaubt automatisierte Prüfungen der Level */
@@ -1124,6 +1203,13 @@ window.__ib = {
     rotTarget = null;
   },
   linksOk: () => level.links.map(([a, b]) => linkTarget(a) === b),
+  openMenu,
+  openLevels,
+  menuOpen: () => !menuEl.classList.contains("hidden"),
+  startLevel: (i) => {
+    selectedLevel = i;
+    startSelected();
+  },
   launch,
   step: (dt) => update(dt),
   simulate(seconds) {
