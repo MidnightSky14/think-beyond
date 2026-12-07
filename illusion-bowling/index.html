@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=1" />
     <link rel="apple-touch-icon" href="./icon-180.png?v=1" />
     <title>Illusion Bowling</title>
-    <link rel="stylesheet" href="./style.css?v=neon2" />
+    <link rel="stylesheet" href="./style.css?v=neon3" />
   </head>
   <body>
     <canvas id="c"></canvas>
@@ -28,10 +28,35 @@
         <button id="hintBtn" type="button">Hinweis</button>
         <button id="retryBtn" type="button">Nochmal</button>
         <button id="muteBtn" type="button" aria-pressed="false">Ton an</button>
+        <button id="menuBtn" type="button">Menü</button>
       </div>
     </header>
 
     <p id="tip">Ziehen dreht die Struktur · Kugel antippen lässt sie rollen</p>
+
+    <!-- Menü (wie auf der ehemaligen Think-Beyond-Startseite) -->
+    <div id="menu" class="hidden" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <span class="kicker">Perspektive · Physik · Illusion</span>
+      <h1 id="menuTitle">Illusion <em>Bowling</em></h1>
+      <p>
+        Dreh die Struktur, bis die Fugen auf einer Linie liegen – dann rollt die Kugel
+        weiter bis zum Pin.
+      </p>
+
+      <div id="menuLevels" class="hidden">
+        <span class="setLabel">Level</span>
+        <div class="chips" id="levelRow"></div>
+      </div>
+
+      <div id="menuBtns">
+        <button id="levelsBtn" type="button">Level</button>
+        <button id="startBtn" type="button">Starten</button>
+        <button id="backBtn" type="button" class="hidden">Zurück</button>
+      </div>
+
+      <span id="menuSelect">Level 1 · Der Sprung</span>
+      <small>Ziehen dreht die Struktur · Kugel antippen lässt sie rollen</small>
+    </div>
 
     <!-- Overlay für Sieg / Fehlversuch -->
     <div id="overlay" class="hidden" role="dialog" aria-modal="true">
@@ -45,6 +70,6 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" src="./main.js?v=neon2"></script>
+    <script type="module" src="./main.js?v=neon3"></script>
   </body>
 </html>
