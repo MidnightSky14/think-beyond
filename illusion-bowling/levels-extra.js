@@ -1,1039 +1,1075 @@
 /**
- * 50 erzeugte Zusatz-Level – gleiche Fugen-Logik wie die handgebauten:
- * horizontaler Versatz = 1.664 x Höhendifferenz, damit sich jede Fuge
- * bei genau einer Drehung im Bild deckt. Bahn-Punkte sind Kugelmitten.
+ * 50 erzeugte Zusatz-Level für "Illusion Bowling".
+ *
+ * Jede Fuge ist so gebaut, dass sie bei genau einer Drehung im Bild
+ * deckungsgleich liegt (Versatz parallel zur Blickrichtung der Kamera).
+ * Bahn-Punkte sind Kugelmitten.
+ *
+ * tapToStop: Tippen startet und stoppt die Kugel.
+ * phases:    Fugen mit unterschiedlicher nötiger Drehung – dazwischen
+ *            muss angehalten und weitergedreht werden.
  *
  * Erzeugt mit gen-levels.py (nicht von Hand ändern).
  */
 
 export const EXTRA_LEVELS = [
   {
-    name: "Die zweite Fuge",
-    hint: "Beide Teile müssen in dieselbe Richtung kippen – dann rollt sie durch.",
-    startOffset: -0.033,
+    name: "Die Schräge",
+    hint: "Block und Rampe finden nur in einer Drehung zusammen.",
+    startOffset: -0.978,
     parts: [
-      { type: "ramp", from: [-4.8, 2.513, 0], to: [-1.464, 1.943, 0], width: 2.741 },
-      { type: "ramp", from: [0.501, 0.763, 0], to: [3.888, 0.142, 0], width: 2.652 },
-      { type: "pillar", at: [-4.2, -0.408, -2.164], size: [0.7, 4.342, 0.7] },
+      { type: "block", at: [-2.802, 0.921, 0], size: [3.497, 2.122, 3.293] },
+      { type: "arch", at: [-2.642, 2.403, 0], r: 0.95 },
+      { type: "ramp", from: [0.698, 0.84, 0], to: [3.543, 0.16, 0], width: 2.611 },
+      { type: "pillar", at: [-4.5, -0.281, -2.1], size: [0.7, 3.967, 0.7] },
     ],
     tracks: [
-      { points: [[-4.8, 2.933, 0], [-1.464, 2.363, 0]] },
-      { points: [[0.501, 1.183, 0], [3.888, 0.562, 0]] },
+      { points: [[-4.4, 2.403, 0], [-1.203, 2.403, 0]] },
+      { points: [[0.698, 1.26, 0], [3.543, 0.58, 0]] },
     ],
     links: [
       [0, 1],
     ],
-    pin: { at: [3.288, 0.252, 0] },
-  },
-
-  {
-    name: "Der Absatz",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: -1.041,
-    parts: [
-      { type: "ramp", from: [-4.8, 1.681, 0], to: [-1.462, 0.717, 0], width: 2.618 },
-      { type: "ramp", from: [0.388, -0.394, 0], to: [3.337, -0.865, 0], width: 2.655 },
-      { type: "pillar", at: [-4.2, -1.557, -1.8], size: [0.7, 4.189, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.101, 0], [-1.462, 1.137, 0]] },
-      { points: [[0.388, 0.026, 0], [3.337, -0.445, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.737, -0.77, 0] },
-  },
-
-  {
-    name: "Kalte Stufen",
-    hint: "Der Block endet in der Luft – die Rampe fängt ihn nur in einer Drehung.",
-    startOffset: -0.946,
-    parts: [
-      { type: "block", at: [-3.286, 1.518, 0], size: [3.329, 1.343, 2.874] },
-      { type: "ramp", from: [0.289, 0.951, 0], to: [3.173, 0.266, 0], width: 2.884 },
-      { type: "pillar", at: [-3.8, 0.125, -2.278], size: [0.7, 2.568, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.61, 0], [-1.771, 2.61, 0]] },
-      { points: [[0.289, 1.371, 0], [3.173, 0.686, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.573, 0.409, 0] },
-  },
-
-  {
-    name: "Der Riss",
-    hint: "Was oben endet, beginnt woanders – genau eine Drehung verbindet beides.",
-    startOffset: 0.395,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.398, 0], to: [-1.993, 1.676, 0], width: 2.746 },
-      { type: "ring", at: [-0.912, -0.754, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.912, -3.154, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [1.863, -4.328, 0], size: [3.012, 1.604, 3.154] },
-      { type: "pillar", at: [-4, -0.229, -2.239], size: [0.7, 4.093, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.818, 0], [-1.993, 2.096, 0]] },
-      { points: [[-0.912, 1.446, 0], [-0.912, 0.346, 0], [-0.912, -0.754, 0], [-0.912, -2.254, 0]] },
-      { points: [[0.506, -3.106, 0], [3.219, -3.106, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [2.519, -3.526, 0] },
-  },
-
-  {
-    name: "Die Naht",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: 0.666,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.418, 0], to: [-1.786, 1.932, 0], width: 2.805 },
-      { type: "ramp", from: [-0.348, 1.068, 0], to: [2.334, 0.6, 0], width: 2.466 },
-      { type: "block", at: [5.129, -1.15, 0], size: [2.913, 1.712, 2.82] },
-      { type: "pillar", at: [-4, 0.208, -2.568], size: [0.7, 3.259, 0.7] },
-      { type: "pillar", at: [0.052, -1.518, -2.342], size: [0.7, 3.611, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.838, 0], [-1.786, 2.352, 0]] },
-      { points: [[-0.348, 1.488, 0], [2.334, 1.02, 0]] },
-      { points: [[3.823, 0.126, 0], [6.436, 0.126, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [5.736, -0.294, 0] },
-  },
-
-  {
-    name: "Der Schlund",
-    hint: "Halbrinnen im Dunkeln – erst die Fuge macht daraus eine Bahn.",
-    startOffset: -0.442,
-    parts: [
-      { type: "pipe", from: [-4.8, 2.237, 0], to: [-1.937, 1.44, 0], r: 0.848 },
-      { type: "pipe", from: [0.002, 0.275, 0], to: [3.292, -0.535, 0], r: 0.786 },
-      { type: "pillar", at: [-3.9, -0.135, -2.047], size: [0.7, 3.184, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.657, 0], [-1.937, 1.86, 0]] },
-      { points: [[0.002, 0.695, 0], [3.292, -0.115, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.742, -0.399, 0] },
-  },
-
-  {
-    name: "Die Brücke",
-    hint: "Erst drehen, dann rollen lassen.",
-    startOffset: 1.193,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.263, 0], to: [-1.672, 1.354, 0], width: 2.605 },
-      { type: "ramp", from: [0.591, -0.006, 0], to: [3.562, -0.6, 0], width: 2.695 },
-      { type: "pillar", at: [-4.2, -0.713, -2.721], size: [0.7, 3.775, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.683, 0], [-1.672, 1.774, 0]] },
-      { points: [[0.591, 0.414, 0], [3.562, -0.18, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.962, -0.48, 0] },
-  },
-
-  {
-    name: "Der Haken",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: 0.918,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.366, 0], to: [-1.772, 1.624, 0], width: 2.946 },
-      { type: "ramp", from: [0.242, 0.414, 0], to: [2.918, -0.137, 0], width: 2.585 },
-      { type: "block", at: [5.989, -1.936, 0], size: [3.422, 1.783, 2.971] },
-      { type: "pillar", at: [-4, -0.44, -2.055], size: [0.7, 4.451, 0.7] },
-      { type: "pillar", at: [0.642, -2.095, -1.808], size: [0.7, 3.457, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.786, 0], [-1.772, 2.044, 0]] },
-      { points: [[0.242, 0.834, 0], [2.918, 0.283, 0]] },
-      { points: [[4.428, -0.625, 0], [7.55, -0.625, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [6.85, -1.045, 0] },
+    pin: { at: [2.843, 0.16, 0] },
   },
 
   {
     name: "Die Rinne",
-    hint: "Der Block endet in der Luft – die Rampe fängt ihn nur in einer Drehung.",
-    startOffset: -1.069,
+    hint: "Zwei Halbrinnen – erst die richtige Drehung macht eine Bahn daraus.",
+    startOffset: -0.852,
     parts: [
-      { type: "block", at: [-3.292, 0.892, 0], size: [3.316, 1.925, 2.816] },
-      { type: "ramp", from: [-0.011, 0.789, 0], to: [3.02, 0.003, 0], width: 2.954 },
-      { type: "pillar", at: [-3.8, -0.209, -2.583], size: [0.7, 2.568, 0.7] },
+      { type: "pipe", from: [-4.3, 2.269, 0], to: [-1.392, 1.748, 0], r: 0.862 },
+      { type: "arch", at: [-2.846, 2.428, 0], r: 0.95 },
+      { type: "pipe", from: [0.666, 0.511, 0], to: [3.564, 0.08, 0], r: 0.89 },
     ],
     tracks: [
-      { points: [[-4.8, 2.275, 0], [-1.784, 2.275, 0]] },
-      { points: [[-0.011, 1.209, 0], [3.02, 0.423, 0]] },
+      { points: [[-4.3, 2.689, 0], [-1.392, 2.168, 0]] },
+      { points: [[0.666, 0.931, 0], [3.564, 0.5, 0]] },
     ],
     links: [
       [0, 1],
     ],
-    pin: { at: [2.42, 0.158, 0] },
-  },
-
-  {
-    name: "Der Grat",
-    hint: "Die Fuge ist im Bild deckungsgleich, im Raum aber nicht.",
-    startOffset: -0.372,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.666, 0], to: [-1.642, 2.223, 0], width: 2.895 },
-      { type: "ring", at: [0.282, -0.713, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [0.282, -3.113, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [3.093, -4.385, 0], size: [3.487, 2.04, 3.018] },
-      { type: "pillar", at: [-4, -0.158, -1.94], size: [0.7, 4.488, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.086, 0], [-1.642, 2.643, 0]] },
-      { points: [[0.282, 1.487, 0], [0.282, 0.387, 0], [0.282, -0.713, 0], [0.282, -2.213, 0]] },
-      { points: [[1.499, -2.945, 0], [4.686, -2.945, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [3.986, -3.365, 0] },
-  },
-
-  {
-    name: "Die Klippe",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: -0.08,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.353, 0], to: [-1.793, 1.784, 0], width: 2.884 },
-      { type: "ramp", from: [0.376, 0.481, 0], to: [3.252, -0.275, 0], width: 2.625 },
-      { type: "pillar", at: [-4.2, -0.686, -2.121], size: [0.7, 4.581, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.773, 0], [-1.793, 2.204, 0]] },
-      { points: [[0.376, 0.901, 0], [3.252, 0.145, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.652, -0.118, 0] },
-  },
-
-  {
-    name: "Der Schnitt",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: 0.618,
-    parts: [
-      { type: "ramp", from: [-4.8, 1.687, 0], to: [-1.627, 0.612, 0], width: 2.828 },
-      { type: "ramp", from: [0.253, -0.518, 0], to: [3.106, -1.142, 0], width: 2.72 },
-      { type: "pillar", at: [-4.2, -1.27, -1.949], size: [0.7, 3.404, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.107, 0], [-1.627, 1.032, 0]] },
-      { points: [[0.253, -0.098, 0], [3.106, -0.722, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.506, -1.011, 0] },
-  },
-
-  {
-    name: "Die Wende",
-    hint: "Beide Teile müssen in dieselbe Richtung kippen – dann rollt sie durch.",
-    startOffset: -0.296,
-    parts: [
-      { type: "block", at: [-3.133, 1.161, 0], size: [3.635, 1.814, 3.072] },
-      { type: "ramp", from: [0.555, 0.853, 0], to: [3.681, 0.015, 0], width: 2.935 },
-      { type: "pillar", at: [-3.8, -0.247, -2.682], size: [0.7, 3.069, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.487, 0], [-1.465, 2.487, 0]] },
-      { points: [[0.555, 1.273, 0], [3.681, 0.435, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [3.081, 0.176, 0] },
-  },
-
-  {
-    name: "Der Spalt",
-    hint: "Erst die Fuge, dann das Loch: die Kugel fällt durch den Ring.",
-    startOffset: -1.39,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.198, 0], to: [-1.649, 1.73, 0], width: 2.635 },
-      { type: "ring", at: [0.273, -1.206, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [0.273, -3.606, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [2.759, -4.504, 0], size: [3.216, 1.522, 3] },
-      { type: "pillar", at: [-4, -0.517, -2.289], size: [0.7, 4.27, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.618, 0], [-1.649, 2.15, 0]] },
-      { points: [[0.273, 0.994, 0], [0.273, -0.106, 0], [0.273, -1.206, 0], [0.273, -2.706, 0]] },
-      { points: [[1.301, -3.323, 0], [4.217, -3.323, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [3.517, -3.743, 0] },
-  },
-
-  {
-    name: "Die Schräge",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: -1.254,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.181, 0], to: [-1.758, 1.662, 0], width: 2.882 },
-      { type: "ramp", from: [-0.309, 0.792, 0], to: [2.452, 0.2, 0], width: 2.521 },
-      { type: "block", at: [5.475, -1.398, 0], size: [3.355, 1.397, 2.862] },
-      { type: "pillar", at: [-4, -0.281, -1.817], size: [0.7, 3.764, 0.7] },
-      { type: "pillar", at: [0.091, -1.691, -2.558], size: [0.7, 3.404, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.601, 0], [-1.758, 2.082, 0]] },
-      { points: [[-0.309, 1.212, 0], [2.452, 0.62, 0]] },
-      { points: [[3.948, -0.279, 0], [7.003, -0.279, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [6.303, -0.699, 0] },
-  },
-
-  {
-    name: "Der Bogen",
-    hint: "Was oben endet, beginnt woanders – genau eine Drehung verbindet beides.",
-    startOffset: -1.478,
-    parts: [
-      { type: "pipe", from: [-4.8, 2.327, 0], to: [-1.975, 1.445, 0], r: 0.772 },
-      { type: "pipe", from: [-0.369, 0.48, 0], to: [2.513, -0.338, 0], r: 0.835 },
-      { type: "pillar", at: [-3.9, -0.033, -1.885], size: [0.7, 3.159, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.747, 0], [-1.975, 1.865, 0]] },
-      { points: [[-0.369, 0.9, 0], [2.513, 0.082, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [1.963, -0.182, 0] },
-  },
-
-  {
-    name: "Die Kante",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: 0.205,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.025, 0], to: [-1.838, 1.351, 0], width: 2.739 },
-      { type: "ramp", from: [0.243, 0.1, 0], to: [3.12, -0.487, 0], width: 2.787 },
-      { type: "pillar", at: [-4.2, -0.529, -2.06], size: [0.7, 3.399, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.445, 0], [-1.838, 1.771, 0]] },
-      { points: [[0.243, 0.52, 0], [3.12, -0.067, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.52, -0.364, 0] },
-  },
-
-  {
-    name: "Der Fall",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: -0.261,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.597, 0], to: [-1.836, 2.119, 0], width: 2.944 },
-      { type: "ramp", from: [0.023, 1.002, 0], to: [2.44, 0.605, 0], width: 2.671 },
-      { type: "block", at: [5.472, -1.495, 0], size: [2.959, 2.153, 2.94] },
-      { type: "pillar", at: [-4, -0.227, -1.933], size: [0.7, 4.489, 0.7] },
-      { type: "pillar", at: [0.423, -1.331, -2.638], size: [0.7, 3.106, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.017, 0], [-1.836, 2.539, 0]] },
-      { points: [[0.023, 1.422, 0], [2.44, 1.025, 0]] },
-      { points: [[4.142, 0.002, 0], [6.801, 0.002, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [6.101, -0.418, 0] },
-  },
-
-  {
-    name: "Die Lücke",
-    hint: "Erst drehen, dann rollen lassen.",
-    startOffset: 1.173,
-    parts: [
-      { type: "block", at: [-3.173, 1.272, 0], size: [3.554, 1.325, 3.017] },
-      { type: "ramp", from: [0.146, 0.918, 0], to: [3.508, 0.355, 0], width: 2.714 },
-      { type: "pillar", at: [-3.8, -0.127, -2.341], size: [0.7, 2.564, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.355, 0], [-1.546, 2.355, 0]] },
-      { points: [[0.146, 1.338, 0], [3.508, 0.775, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.908, 0.456, 0] },
-  },
-
-  {
-    name: "Der Zahn",
-    hint: "Erst die Fuge, dann das Loch: die Kugel fällt durch den Ring.",
-    startOffset: 0.245,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.701, 0], to: [-1.691, 1.88, 0], width: 2.679 },
-      { type: "ring", at: [-0.68, -0.508, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.68, -2.908, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [2.06, -3.93, 0], size: [3.386, 1.566, 2.903] },
-      { type: "pillar", at: [-4, 0.21, -2.087], size: [0.7, 3.823, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.121, 0], [-1.691, 2.3, 0]] },
-      { points: [[-0.68, 1.692, 0], [-0.68, 0.592, 0], [-0.68, -0.508, 0], [-0.68, -2.008, 0]] },
-      { points: [[0.517, -2.727, 0], [3.603, -2.727, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [2.903, -3.147, 0] },
-  },
-
-  {
-    name: "Die Terrasse",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: 1.026,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.446, 0], to: [-1.495, 1.28, 0], width: 2.672 },
-      { type: "ramp", from: [0.059, 0.346, 0], to: [3.162, -0.381, 0], width: 2.716 },
-      { type: "pillar", at: [-4.2, -1.203, -2.714], size: [0.7, 4.607, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.866, 0], [-1.495, 1.7, 0]] },
-      { points: [[0.059, 0.766, 0], [3.162, 0.039, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.562, -0.24, 0] },
-  },
-
-  {
-    name: "Der Kipppunkt",
-    hint: "Die Fuge ist im Bild deckungsgleich, im Raum aber nicht.",
-    startOffset: -0.635,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.286, 0], to: [-1.397, 1.254, 0], width: 2.948 },
-      { type: "ramp", from: [0.124, 0.34, 0], to: [3.198, -0.108, 0], width: 2.807 },
-      { type: "pillar", at: [-4.2, -1.192, -2.338], size: [0.7, 4.532, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.706, 0], [-1.397, 1.674, 0]] },
-      { points: [[0.124, 0.76, 0], [3.198, 0.312, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.598, -0.02, 0] },
-  },
-
-  {
-    name: "Die Sohle",
-    hint: "Der Block endet in der Luft – die Rampe fängt ihn nur in einer Drehung.",
-    startOffset: 0.616,
-    parts: [
-      { type: "block", at: [-3.167, 1.428, 0], size: [3.566, 1.734, 2.948] },
-      { type: "ramp", from: [0.127, 1.296, 0], to: [2.998, 0.828, 0], width: 2.974 },
-      { type: "pillar", at: [-3.8, -0.467, -2.355], size: [0.7, 3.963, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.715, 0], [-1.534, 2.715, 0]] },
-      { points: [[0.127, 1.716, 0], [2.998, 1.248, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.398, 0.926, 0] },
-  },
-
-  {
-    name: "Der Grat II",
-    hint: "Erst die Fuge, dann das Loch: die Kugel fällt durch den Ring.",
-    startOffset: -0.477,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.572, 0], to: [-1.707, 2.137, 0], width: 2.655 },
-      { type: "ring", at: [-0.054, -0.636, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.054, -3.036, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [2.604, -4.415, 0], size: [2.93, 2.104, 2.98] },
-      { type: "pillar", at: [-4, -0.189, -2.472], size: [0.7, 4.361, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.992, 0], [-1.707, 2.557, 0]] },
-      { points: [[-0.054, 1.564, 0], [-0.054, 0.464, 0], [-0.054, -0.636, 0], [-0.054, -2.136, 0]] },
-      { points: [[1.289, -2.943, 0], [3.919, -2.943, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [3.219, -3.363, 0] },
-  },
-
-  {
-    name: "Die Furt",
-    hint: "Beide Teile müssen in dieselbe Richtung kippen – dann rollt sie durch.",
-    startOffset: 0.524,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.588, 0], to: [-1.906, 2.108, 0], width: 2.868 },
-      { type: "ramp", from: [-0.37, 1.185, 0], to: [2.122, 0.618, 0], width: 2.73 },
-      { type: "block", at: [5.102, -1.263, 0], size: [3.183, 1.914, 2.815] },
-      { type: "pillar", at: [-4, -0.34, -2.659], size: [0.7, 4.696, 0.7] },
-      { type: "pillar", at: [0.03, -1.186, -2.614], size: [0.7, 3.182, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.008, 0], [-1.906, 2.528, 0]] },
-      { points: [[-0.37, 1.605, 0], [2.122, 1.038, 0]] },
-      { points: [[3.66, 0.114, 0], [6.543, 0.114, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [5.843, -0.306, 0] },
-  },
-
-  {
-    name: "Der Durchblick",
-    hint: "Halbrinnen im Dunkeln – erst die Fuge macht daraus eine Bahn.",
-    startOffset: 0.095,
-    parts: [
-      { type: "pipe", from: [-4.8, 2.127, 0], to: [-1.949, 1.21, 0], r: 0.812 },
-      { type: "pipe", from: [0.166, -0.061, 0], to: [3.278, -0.675, 0], r: 0.835 },
-      { type: "pillar", at: [-3.9, -0.85, -2.493], size: [0.7, 4.393, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.547, 0], [-1.949, 1.63, 0]] },
-      { points: [[0.166, 0.359, 0], [3.278, -0.255, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.728, -0.567, 0] },
-  },
-
-  {
-    name: "Die Stufe",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: -0.431,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.485, 0], to: [-1.923, 1.46, 0], width: 2.72 },
-      { type: "ramp", from: [0.537, -0.019, 0], to: [3.441, -0.377, 0], width: 2.663 },
-      { type: "pillar", at: [-4.2, -0.604, -2.198], size: [0.7, 3.768, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.905, 0], [-1.923, 1.88, 0]] },
-      { points: [[0.537, 0.401, 0], [3.441, 0.043, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.841, -0.303, 0] },
-  },
-
-  {
-    name: "Der Winkel",
-    hint: "Was oben endet, beginnt woanders – genau eine Drehung verbindet beides.",
-    startOffset: -0.404,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.097, 0], to: [-2.115, 1.414, 0], width: 2.969 },
-      { type: "ramp", from: [-0.265, 0.302, 0], to: [2.717, -0.083, 0], width: 2.717 },
-      { type: "block", at: [6.237, -2.129, 0], size: [3.288, 1.656, 2.819] },
-      { type: "pillar", at: [-4, -0.578, -1.947], size: [0.7, 4.191, 0.7] },
-      { type: "pillar", at: [0.135, -1.974, -2.509], size: [0.7, 2.993, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.517, 0], [-2.115, 1.834, 0]] },
-      { points: [[-0.265, 0.722, 0], [2.717, 0.337, 0]] },
-      { points: [[4.743, -0.881, 0], [7.731, -0.881, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [7.031, -1.301, 0] },
-  },
-
-  {
-    name: "Die Platte",
-    hint: "Der Block endet in der Luft – die Rampe fängt ihn nur in einer Drehung.",
-    startOffset: -0.211,
-    parts: [
-      { type: "block", at: [-3.383, 1.221, 0], size: [3.133, 2.072, 3.028] },
-      { type: "ramp", from: [-0.621, 1.449, 0], to: [2.508, 0.812, 0], width: 2.972 },
-      { type: "pillar", at: [-3.8, -0.192, -2.74], size: [0.7, 3.339, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.678, 0], [-1.967, 2.678, 0]] },
-      { points: [[-0.621, 1.869, 0], [2.508, 1.232, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [1.908, 0.934, 0] },
-  },
-
-  {
-    name: "Der Schlitz",
-    hint: "Erst die Fuge, dann das Loch: die Kugel fällt durch den Ring.",
-    startOffset: -0.801,
-    parts: [
-      { type: "ramp", from: [-4.8, 3.062, 0], to: [-1.846, 2.41, 0], width: 2.915 },
-      { type: "ring", at: [-0.823, 0.014, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.823, -2.386, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [1.669, -3.413, 0], size: [2.959, 1.617, 2.91] },
-      { type: "pillar", at: [-4, 0.361, -2.258], size: [0.7, 4.242, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.482, 0], [-1.846, 2.83, 0]] },
-      { points: [[-0.823, 2.214, 0], [-0.823, 1.114, 0], [-0.823, 0.014, 0], [-0.823, -1.486, 0]] },
-      { points: [[0.339, -2.184, 0], [2.998, -2.184, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [2.298, -2.604, 0] },
-  },
-
-  {
-    name: "Die Schwebe",
-    hint: "Erst drehen, dann rollen lassen.",
-    startOffset: -1.41,
-    parts: [
-      { type: "ramp", from: [-4.8, 1.716, 0], to: [-1.604, 0.792, 0], width: 2.666 },
-      { type: "ramp", from: [0.065, -0.211, 0], to: [2.933, -0.878, 0], width: 2.81 },
-      { type: "pillar", at: [-4.2, -1.006, -2.216], size: [0.7, 3.235, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.136, 0], [-1.604, 1.212, 0]] },
-      { points: [[0.065, 0.209, 0], [2.933, -0.458, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.333, -0.738, 0] },
-  },
-
-  {
-    name: "Der Steg",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: -1.462,
-    parts: [
-      { type: "ramp", from: [-4.8, 1.781, 0], to: [-1.671, 0.934, 0], width: 2.911 },
-      { type: "ramp", from: [0.256, -0.224, 0], to: [3.541, -0.788, 0], width: 2.986 },
-      { type: "pillar", at: [-4.2, -0.944, -2.255], size: [0.7, 3.395, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.201, 0], [-1.671, 1.354, 0]] },
-      { points: [[0.256, 0.196, 0], [3.541, -0.368, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.941, -0.685, 0] },
-  },
-
-  {
-    name: "Die Wand",
-    hint: "Der Block endet in der Luft – die Rampe fängt ihn nur in einer Drehung.",
-    startOffset: -0.588,
-    parts: [
-      { type: "block", at: [-3.342, 0.366, 0], size: [3.217, 2.12, 2.981] },
-      { type: "ramp", from: [0.383, 0.064, 0], to: [3.654, -0.651, 0], width: 2.861 },
-      { type: "pillar", at: [-3.8, -1.224, -2.059], size: [0.7, 3.74, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 1.846, 0], [-1.883, 1.846, 0]] },
-      { points: [[0.383, 0.484, 0], [3.654, -0.231, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [3.054, -0.52, 0] },
-  },
-
-  {
-    name: "Der Kessel",
-    hint: "Die Fuge ist im Bild deckungsgleich, im Raum aber nicht.",
-    startOffset: -1.111,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.927, 0], to: [-1.903, 2.124, 0], width: 2.944 },
-      { type: "ring", at: [-0.559, -0.463, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.559, -2.863, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [2.106, -4.177, 0], size: [3.088, 2.06, 2.831] },
-      { type: "pillar", at: [-4, 0.213, -2.526], size: [0.7, 4.269, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.347, 0], [-1.903, 2.544, 0]] },
-      { points: [[-0.559, 1.737, 0], [-0.559, 0.637, 0], [-0.559, -0.463, 0], [-0.559, -1.963, 0]] },
-      { points: [[0.712, -2.727, 0], [3.5, -2.727, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [2.8, -3.147, 0] },
-  },
-
-  {
-    name: "Die Zunge",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: -0.588,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.046, 0], to: [-1.802, 1.489, 0], width: 2.883 },
-      { type: "ramp", from: [0.169, 0.305, 0], to: [3.083, -0.035, 0], width: 2.596 },
-      { type: "block", at: [6.538, -2.037, 0], size: [3.188, 1.587, 3.07] },
-      { type: "pillar", at: [-4, -0.609, -1.807], size: [0.7, 4.151, 0.7] },
-      { type: "pillar", at: [0.569, -2.359, -2.065], size: [0.7, 3.768, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.466, 0], [-1.802, 1.909, 0]] },
-      { points: [[0.169, 0.725, 0], [3.083, 0.385, 0]] },
-      { points: [[5.094, -0.824, 0], [7.982, -0.824, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [7.282, -1.244, 0] },
-  },
-
-  {
-    name: "Der Riegel",
-    hint: "Halbrinnen im Dunkeln – erst die Fuge macht daraus eine Bahn.",
-    startOffset: 0.213,
-    parts: [
-      { type: "pipe", from: [-4.8, 2.259, 0], to: [-1.666, 1.42, 0], r: 0.761 },
-      { type: "pipe", from: [0.311, 0.231, 0], to: [3.199, -0.229, 0], r: 0.88 },
-      { type: "pillar", at: [-3.9, -0.459, -1.917], size: [0.7, 3.877, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.679, 0], [-1.666, 1.84, 0]] },
-      { points: [[0.311, 0.651, 0], [3.199, 0.191, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.649, -0.142, 0] },
-  },
-
-  {
-    name: "Die Lippe",
-    hint: "Beide Teile müssen in dieselbe Richtung kippen – dann rollt sie durch.",
-    startOffset: -1.303,
-    parts: [
-      { type: "ramp", from: [-4.8, 1.781, 0], to: [-1.354, 0.909, 0], width: 2.972 },
-      { type: "ramp", from: [0.556, -0.239, 0], to: [3.675, -0.907, 0], width: 2.734 },
-      { type: "pillar", at: [-4.2, -1.144, -2.04], size: [0.7, 3.747, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.201, 0], [-1.354, 1.329, 0]] },
-      { points: [[0.556, 0.181, 0], [3.675, -0.487, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [3.075, -0.779, 0] },
-  },
-
-  {
-    name: "Der Sprung ins Nichts",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: -1.443,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.37, 0], to: [-1.694, 1.616, 0], width: 2.98 },
-      { type: "ramp", from: [0.236, 0.456, 0], to: [3.054, -0.284, 0], width: 2.569 },
-      { type: "block", at: [6.679, -2.604, 0], size: [3.448, 2.175, 2.803] },
-      { type: "pillar", at: [-4, 0.157, -2.57], size: [0.7, 3.266, 0.7] },
-      { type: "pillar", at: [0.636, -1.828, -2.094], size: [0.7, 3.008, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.79, 0], [-1.694, 2.036, 0]] },
-      { points: [[0.236, 0.876, 0], [3.054, 0.136, 0]] },
-      { points: [[5.105, -1.096, 0], [8.253, -1.096, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [7.553, -1.516, 0] },
-  },
-
-  {
-    name: "Die Rinne II",
-    hint: "Der Block endet in der Luft – die Rampe fängt ihn nur in einer Drehung.",
-    startOffset: -0.102,
-    parts: [
-      { type: "block", at: [-3.302, 0.721, 0], size: [3.295, 2.159, 2.918] },
-      { type: "ramp", from: [-0.046, 0.744, 0], to: [3.041, -0.038, 0], width: 2.882 },
-      { type: "pillar", at: [-3.8, -0.752, -2.218], size: [0.7, 3.546, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.22, 0], [-1.805, 2.22, 0]] },
-      { points: [[-0.046, 1.164, 0], [3.041, 0.382, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.441, 0.114, 0] },
-  },
-
-  {
-    name: "Der Trick",
-    hint: "Was oben endet, beginnt woanders – genau eine Drehung verbindet beides.",
-    startOffset: 1.301,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.61, 0], to: [-1.615, 2.163, 0], width: 2.87 },
-      { type: "ring", at: [-0.009, -0.582, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.009, -2.982, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [3.272, -4.384, 0], size: [3.426, 1.7, 2.87] },
-      { type: "pillar", at: [-4, -0.24, -2.267], size: [0.7, 4.54, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 3.03, 0], [-1.615, 2.583, 0]] },
-      { points: [[-0.009, 1.618, 0], [-0.009, 0.518, 0], [-0.009, -0.582, 0], [-0.009, -2.082, 0]] },
-      { points: [[1.709, -3.114, 0], [4.835, -3.114, 0]] },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-    ],
-    pin: { at: [4.135, -3.534, 0] },
-  },
-
-  {
-    name: "Die Falle",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: 1.394,
-    parts: [
-      { type: "ramp", from: [-4.8, 2.347, 0], to: [-1.952, 1.333, 0], width: 2.986 },
-      { type: "ramp", from: [0.384, -0.071, 0], to: [3.568, -0.388, 0], width: 2.969 },
-      { type: "pillar", at: [-4.2, -0.535, -2.218], size: [0.7, 3.375, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.767, 0], [-1.952, 1.753, 0]] },
-      { points: [[0.384, 0.349, 0], [3.568, 0.032, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [2.968, -0.328, 0] },
-  },
-
-  {
-    name: "Der Überhang",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: 0.439,
-    parts: [
-      { type: "ramp", from: [-4.8, 1.831, 0], to: [-1.34, 0.988, 0], width: 2.832 },
-      { type: "ramp", from: [1.111, -0.486, 0], to: [4.038, -1.149, 0], width: 2.96 },
-      { type: "pillar", at: [-4.2, -1.372, -2.667], size: [0.7, 4.36, 0.7] },
-    ],
-    tracks: [
-      { points: [[-4.8, 2.251, 0], [-1.34, 1.408, 0]] },
-      { points: [[1.111, -0.066, 0], [4.038, -0.729, 0]] },
-    ],
-    links: [
-      [0, 1],
-    ],
-    pin: { at: [3.438, -1.013, 0] },
+    pin: { at: [2.964, 0.08, 0] },
   },
 
   {
     name: "Die Treppe",
-    hint: "Erst drehen, dann rollen lassen.",
-    startOffset: -0.691,
+    hint: "Die Treppe endet in der Luft – das Landestück wartet woanders.",
+    startOffset: 0.986,
     parts: [
-      { type: "block", at: [-3.208, 0.734, 0], size: [3.484, 1.935, 2.865] },
-      { type: "ramp", from: [-0.239, 0.874, 0], to: [2.596, 0.142, 0], width: 2.829 },
-      { type: "pillar", at: [-3.8, -0.486, -2.126], size: [0.7, 2.815, 0.7] },
+      { type: "block", at: [-4.037, 3.023, 0], size: [1.266, 1, 2.305] },
+      { type: "block", at: [-2.911, 2.721, 0], size: [1.266, 1, 2.305] },
+      { type: "block", at: [-1.786, 2.419, 0], size: [1.266, 1, 2.305] },
+      { type: "block", at: [1.799, 1.263, 0], size: [3.117, 1.372, 2.824] },
+      { type: "pillar", at: [-1.2, 0.754, -2.1], size: [0.7, 3.577, 0.7] },
     ],
     tracks: [
-      { points: [[-4.8, 2.122, 0], [-1.616, 2.122, 0]] },
-      { points: [[-0.239, 1.294, 0], [2.596, 0.562, 0]] },
+      { points: [[-4.6, 3.943, 0], [-3.474, 3.943, 0], [-2.349, 3.641, 0], [-1.223, 3.339, 0]] },
+      { points: [[0.391, 2.368, 0], [3.208, 2.368, 0]] },
     ],
     links: [
       [0, 1],
     ],
-    pin: { at: [1.996, 0.297, 0] },
+    pin: { at: [2.508, 1.948, 0] },
   },
 
   {
-    name: "Der Knick",
-    hint: "Erst die Fuge, dann das Loch: die Kugel fällt durch den Ring.",
-    startOffset: -0.509,
+    name: "Zwei Neigungen",
+    hint: "Beide Rampen müssen in dieselbe Richtung kippen.",
+    startOffset: -1.356,
     parts: [
-      { type: "ramp", from: [-4.8, 2.531, 0], to: [-2.021, 1.744, 0], width: 2.874 },
-      { type: "ring", at: [-0.308, -1.065, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.308, -3.465, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [2.765, -4.999, 0], size: [3.332, 2.155, 2.99] },
-      { type: "pillar", at: [-4, 0.069, -2.369], size: [0.7, 3.764, 0.7] },
+      { type: "ramp", from: [-4.4, 2.406, 0], to: [-1.482, 2.003, 0], width: 2.657 },
+      { type: "arch", at: [-2.941, 2.624, 0], r: 0.95 },
+      { type: "ramp", from: [0.608, 0.747, 0], to: [3.462, -0.078, 0], width: 2.571 },
     ],
     tracks: [
-      { points: [[-4.8, 2.951, 0], [-2.021, 2.164, 0]] },
-      { points: [[-0.308, 1.135, 0], [-0.308, 0.035, 0], [-0.308, -1.065, 0], [-0.308, -2.565, 0]] },
-      { points: [[1.25, -3.501, 0], [4.281, -3.501, 0]] },
+      { points: [[-4.4, 2.826, 0], [-1.482, 2.423, 0]] },
+      { points: [[0.608, 1.167, 0], [3.462, 0.342, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.762, -0.078, 0] },
+  },
+
+  {
+    name: "Der Schlund",
+    hint: "Die Kugel fällt durch das Loch – nur in der einen Drehung trifft sie es.",
+    startOffset: -1.412,
+    parts: [
+      { type: "ramp", from: [-4.6, 2.769, 0], to: [-1.7, 2.284, 0], width: 2.632 },
+      { type: "arch", at: [-3.005, 2.922, 0], r: 0.95 },
+      { type: "ring", at: [-0.253, 0.915, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "block", at: [2.215, -2.238, 0], size: [2.945, 1.467, 3.032] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.189, 0], [-1.7, 2.704, 0]] },
+      { points: [[-0.253, 1.835, 0], [-0.253, -0.395, 0]] },
+      { points: [[0.893, -1.084, 0], [3.538, -1.084, 0]] },
     ],
     links: [
       [0, 1],
       [1, 2],
     ],
-    pin: { at: [3.581, -3.921, 0] },
+    pin: { at: [2.838, -1.504, 0] },
+  },
+
+  {
+    name: "Zwei Tore",
+    hint: "Zwei Tore, ein Weg: dreh sie auf eine Linie.",
+    startOffset: -1.363,
+    parts: [
+      { type: "block", at: [-2.84, 1.448, 0], size: [3.819, 1.685, 2.761] },
+      { type: "arch", at: [-3.6, 2.711, 0], r: 0.974 },
+      { type: "arch", at: [-1.9, 2.711, 0], r: 0.963 },
+      { type: "ramp", from: [0.564, 1.302, 0], to: [3.516, 0.691, 0], width: 2.716 },
+    ],
+    tracks: [
+      { points: [[-4.6, 2.711, 0], [-1.081, 2.711, 0]] },
+      { points: [[0.564, 1.722, 0], [3.516, 1.111, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.816, 0.691, 0] },
+  },
+
+  {
+    name: "Drei Stücke",
+    hint: "Drei Stücke, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -1.069,
+    parts: [
+      { type: "ramp", from: [-4.6, 2.636, 0], to: [-2.226, 2.331, 0], width: 2.4 },
+      { type: "arch", at: [-3.413, 2.904, 0], r: 0.95 },
+      { type: "pipe", from: [-0.878, 1.521, 0], to: [1.432, 1.101, 0], r: 0.797 },
+      { type: "block", at: [3.948, -0.425, 0], size: [2.708, 1.475, 2.815] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.056, 0], [-2.226, 2.751, 0]] },
+      { points: [[-0.878, 1.941, 0], [1.432, 1.521, 0]] },
+      { points: [[2.743, 0.733, 0], [5.152, 0.733, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [4.452, 0.313, 0] },
+  },
+
+  {
+    name: "Der schmale Grat",
+    hint: "Ein schmaler Grat: die Kugel braucht die richtige Flucht.",
+    startOffset: -1.392,
+    parts: [
+      { type: "block", at: [-2.429, 1.64, 0], size: [3.842, 2.864, 1.079] },
+      { type: "arch", at: [-2.429, 3.492, 0], r: 0.95 },
+      { type: "ramp", from: [0.824, 2.181, 0], to: [3.76, 1.52, 0], width: 1.27 },
+      { type: "pillar", at: [-3.2, 0.768, -2.1], size: [0.7, 4.647, 0.7] },
+      { type: "pillar", at: [-0.2, 0.576, -2.1], size: [0.7, 4.032, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.2, 3.492, 0], [-0.658, 3.492, 0]] },
+      { points: [[0.824, 2.601, 0], [3.76, 1.94, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.06, 1.52, 0] },
+  },
+
+  {
+    name: "Der lange Weg",
+    hint: "Ein langer Lauf, eine Fuge, ein steiler Schluss.",
+    startOffset: -1.183,
+    parts: [
+      { type: "block", at: [-2.797, 1.419, 0], size: [4.305, 2.074, 2.832] },
+      { type: "arch", at: [-2.397, 2.876, 0], r: 0.95 },
+      { type: "ramp", from: [0.916, 1.428, 0], to: [3.725, 0.524, 0], width: 2.92 },
+    ],
+    tracks: [
+      { points: [[-4.8, 2.876, 0], [-0.795, 2.876, 0]] },
+      { points: [[0.916, 1.848, 0], [3.725, 0.944, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.025, 0.524, 0] },
+  },
+
+  {
+    name: "Das Plateau",
+    hint: "Block und Rampe finden nur in einer Drehung zusammen.",
+    startOffset: -0.937,
+    parts: [
+      { type: "block", at: [-2.812, 1.793, 0], size: [3.476, 1.864, 2.891] },
+      { type: "arch", at: [-2.653, 3.145, 0], r: 0.95 },
+      { type: "ramp", from: [0.581, 1.64, 0], to: [3.572, 0.959, 0], width: 2.839 },
+      { type: "pillar", at: [-4.5, 0.64, -2.1], size: [0.7, 3.609, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.4, 3.145, 0], [-1.224, 3.145, 0]] },
+      { points: [[0.581, 2.06, 0], [3.572, 1.379, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.872, 0.959, 0] },
+  },
+
+  {
+    name: "Der Fallturm",
+    hint: "Hoch oben geht es los – und tief hinunter.",
+    startOffset: 1.458,
+    parts: [
+      { type: "block", at: [-3.256, 3.584, 0], size: [2.588, 2.795, 3.177] },
+      { type: "arch", at: [-3.256, 5.402, 0], r: 0.95 },
+      { type: "ring", at: [0.435, 2.951, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "ramp", from: [1.705, 0.103, 0], to: [4.627, -0.465, 0], width: 2.966 },
+    ],
+    tracks: [
+      { points: [[-4.4, 5.402, 0], [-2.112, 5.402, 0]] },
+      { points: [[0.435, 3.871, 0], [0.435, 1.286, 0]] },
+      { points: [[1.705, 0.523, 0], [4.627, -0.045, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [3.927, -0.465, 0] },
+  },
+
+  {
+    name: "Gegenlicht",
+    hint: "Beide Rampen müssen in dieselbe Richtung kippen.",
+    tip: "Tippen startet und stoppt die Kugel · Ziehen dreht",
+    tapToStop: true,
+    startOffset: -1.546,
+    parts: [
+      { type: "ramp", from: [4.4, 2.817, 0], to: [1.375, 2.052, 0], width: 2.652 },
+      { type: "arch", at: [2.888, 2.854, 0], r: 0.95 },
+      { type: "ramp", from: [-0.522, 0.912, 0], to: [-3.125, 0.341, 0], width: 2.84 },
+    ],
+    tracks: [
+      { points: [[4.4, 3.237, 0], [1.375, 2.472, 0]] },
+      { points: [[-0.522, 1.332, 0], [-3.125, 0.761, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [-2.425, 0.341, 0] },
+  },
+
+  {
+    name: "Die Stufen",
+    hint: "Die Treppe endet in der Luft – das Landestück wartet woanders.",
+    startOffset: 1.34,
+    parts: [
+      { type: "block", at: [-4.03, 2.882, 0], size: [1.28, 1, 2.639] },
+      { type: "block", at: [-2.89, 2.545, 0], size: [1.28, 1, 2.639] },
+      { type: "block", at: [-1.75, 2.209, 0], size: [1.28, 1, 2.639] },
+      { type: "block", at: [1.426, 1.062, 0], size: [2.995, 1.781, 2.624] },
+      { type: "pillar", at: [-1.2, 0.257, -2.1], size: [0.7, 4.289, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.802, 0], [-3.46, 3.802, 0], [-2.32, 3.465, 0], [-1.18, 3.129, 0]] },
+      { points: [[0.079, 2.373, 0], [2.774, 2.373, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.074, 1.953, 0] },
+  },
+
+  {
+    name: "Die Fallfolge",
+    hint: "Drei Stücke, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -1.503,
+    parts: [
+      { type: "ramp", from: [-4.6, 3.003, 0], to: [-2.065, 2.495, 0], width: 2.476 },
+      { type: "arch", at: [-3.332, 3.169, 0], r: 0.95 },
+      { type: "block", at: [0.121, 0.976, 0], size: [2.612, 1.8, 3.074] },
+      { type: "pipe", from: [2.533, 1.121, 0], to: [4.831, 0.748, 0], r: 0.895 },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.423, 0], [-2.065, 2.915, 0]] },
+      { points: [[-1.035, 2.296, 0], [1.277, 2.296, 0]] },
+      { points: [[2.533, 1.541, 0], [4.831, 1.168, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [4.131, 0.748, 0] },
+  },
+
+  {
+    name: "Der Trichter",
+    hint: "Die Kugel fällt durch das Loch – nur in der einen Drehung trifft sie es.",
+    startOffset: 1.448,
+    parts: [
+      { type: "ramp", from: [-4.6, 2.692, 0], to: [-1.903, 2.319, 0], width: 2.966 },
+      { type: "arch", at: [-3.117, 2.907, 0], r: 0.95 },
+      { type: "ring", at: [-0.486, 0.967, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "block", at: [2.271, -2.663, 0], size: [3.184, 1.792, 3] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.112, 0], [-1.903, 2.739, 0]] },
+      { points: [[-0.486, 1.887, 0], [-0.486, -0.557, 0]] },
+      { points: [[0.829, -1.347, 0], [3.713, -1.347, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [3.013, -1.767, 0] },
+  },
+
+  {
+    name: "Das Tor",
+    hint: "Zwei Tore, ein Weg: dreh sie auf eine Linie.",
+    startOffset: -1.344,
+    parts: [
+      { type: "block", at: [-2.866, 1.123, 0], size: [3.768, 1.926, 3.391] },
+      { type: "arch", at: [-3.6, 2.506, 0], r: 0.974 },
+      { type: "arch", at: [-1.9, 2.506, 0], r: 0.919 },
+      { type: "ramp", from: [0.365, 1.186, 0], to: [3.223, 0.654, 0], width: 2.581 },
+    ],
+    tracks: [
+      { points: [[-4.6, 2.506, 0], [-1.132, 2.506, 0]] },
+      { points: [[0.365, 1.606, 0], [3.223, 1.074, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.523, 0.654, 0] },
+  },
+
+  {
+    name: "Die Halbrinne",
+    hint: "Zwei Halbrinnen – erst die richtige Drehung macht eine Bahn daraus.",
+    startOffset: -1.532,
+    parts: [
+      { type: "pipe", from: [-4.3, 2.572, 0], to: [-1.544, 2.208, 0], r: 0.823 },
+      { type: "arch", at: [-2.922, 2.81, 0], r: 0.95 },
+      { type: "pipe", from: [-0.001, 1.281, 0], to: [2.863, 0.885, 0], r: 0.858 },
+    ],
+    tracks: [
+      { points: [[-4.3, 2.992, 0], [-1.544, 2.628, 0]] },
+      { points: [[-0.001, 1.701, 0], [2.863, 1.305, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.263, 0.885, 0] },
+  },
+
+  {
+    name: "Die Pause",
+    hint: "Vor der zweiten Fuge antippen, eine Vierteldrehung weiter, wieder antippen.",
+    tip: "Tippen startet · Tippen stoppt · dann drehen und weiter",
+    tapToStop: true,
+    launchSpeed: 2.9,
+    startOffset: -1.221,
+    parts: [
+      { type: "block", at: [-3.288, 1.454, 0], size: [2.923, 1.635, 2.93] },
+      { type: "arch", at: [-3.157, 2.692, 0], r: 0.95 },
+      { type: "block", at: [0.866, 0.703, 0], size: [3.323, 1.538, 3.215] },
+      { type: "ramp", from: [2.378, 0.752, -1.198], to: [5.067, 0.195, -1.198], width: 2.973 },
+    ],
+    tracks: [
+      { points: [[-4.6, 2.692, 0], [-1.977, 2.692, 0]] },
+      { points: [[-0.646, 1.892, 0], [2.378, 1.892, 0]] },
+      { points: [[2.378, 1.172, -1.198], [5.067, 0.615, -1.198]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    phases: [0, 1],
+    pin: { at: [4.367, 0.195, -1.198] },
+  },
+
+  {
+    name: "Der Grat",
+    hint: "Ein schmaler Grat: die Kugel braucht die richtige Flucht.",
+    startOffset: 0.879,
+    parts: [
+      { type: "block", at: [-2.645, 1.35, 0], size: [3.41, 2.826, 1.016] },
+      { type: "arch", at: [-2.645, 3.183, 0], r: 0.95 },
+      { type: "ramp", from: [0.591, 1.752, 0], to: [3.572, 1.079, 0], width: 1.254 },
+      { type: "pillar", at: [-3.2, 0.525, -2.1], size: [0.7, 4.516, 0.7] },
+      { type: "pillar", at: [-0.2, 0.749, -2.1], size: [0.7, 3.068, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.2, 3.183, 0], [-1.09, 3.183, 0]] },
+      { points: [[0.591, 2.172, 0], [3.572, 1.499, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.872, 1.079, 0] },
+  },
+
+  {
+    name: "Die Brücke",
+    hint: "Ein langer Lauf, eine Fuge, ein steiler Schluss.",
+    startOffset: -1.05,
+    parts: [
+      { type: "block", at: [-2.669, 1.761, 0], size: [4.562, 1.792, 3.374] },
+      { type: "arch", at: [-2.243, 3.076, 0], r: 0.95 },
+      { type: "ramp", from: [1.19, 1.618, 0], to: [4.149, 0.764, 0], width: 2.949 },
+    ],
+    tracks: [
+      { points: [[-4.8, 3.076, 0], [-0.538, 3.076, 0]] },
+      { points: [[1.19, 2.038, 0], [4.149, 1.184, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.449, 0.764, 0] },
+  },
+
+  {
+    name: "Der Absatz",
+    hint: "Block und Rampe finden nur in einer Drehung zusammen.",
+    startOffset: -0.958,
+    parts: [
+      { type: "block", at: [2.757, 1.095, 0], size: [3.585, 1.59, 2.905] },
+      { type: "arch", at: [2.593, 2.31, 0], r: 0.95 },
+      { type: "ramp", from: [-0.285, 1.049, 0], to: [-2.914, 0.642, 0], width: 2.936 },
+      { type: "pillar", at: [4.5, -0.024, -2.1], size: [0.7, 3.268, 0.7] },
+    ],
+    tracks: [
+      { points: [[4.4, 2.31, 0], [1.115, 2.31, 0]] },
+      { points: [[-0.285, 1.469, 0], [-2.914, 1.062, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [-2.214, 0.642, 0] },
+  },
+
+  {
+    name: "Drei Bahnen",
+    hint: "Drei Stücke, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -1.484,
+    parts: [
+      { type: "pipe", from: [-4.6, 2.658, 0], to: [-2.045, 2.136, 0], r: 0.799 },
+      { type: "arch", at: [-3.322, 2.817, 0], r: 0.95 },
+      { type: "block", at: [0.155, 0.739, 0], size: [2.697, 1.59, 2.797] },
+      { type: "ramp", from: [2.722, 0.711, 0], to: [5.321, 0.164, 0], width: 2.921 },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.078, 0], [-2.045, 2.556, 0]] },
+      { points: [[-1.044, 1.954, 0], [1.353, 1.954, 0]] },
+      { points: [[2.722, 1.131, 0], [5.321, 0.584, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [4.621, 0.164, 0] },
+  },
+
+  {
+    name: "Der Abgrund",
+    hint: "Hoch oben geht es los – und tief hinunter.",
+    startOffset: -0.997,
+    parts: [
+      { type: "block", at: [3.179, 3.716, 0], size: [2.743, 2.891, 3.338] },
+      { type: "arch", at: [3.179, 5.581, 0], r: 0.95 },
+      { type: "ring", at: [-0.712, 3.057, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "ramp", from: [-2.359, 0.308, 0], to: [-5.196, -0.227, 0], width: 2.484 },
+    ],
+    tracks: [
+      { points: [[4.4, 5.581, 0], [1.957, 5.581, 0]] },
+      { points: [[-0.712, 3.977, 0], [-0.712, 1.717, 0]] },
+      { points: [[-2.359, 0.728, 0], [-5.196, 0.193, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [-4.496, -0.227, 0] },
+  },
+
+  {
+    name: "Die Staffel",
+    hint: "Die Treppe endet in der Luft – das Landestück wartet woanders.",
+    startOffset: 0.884,
+    parts: [
+      { type: "block", at: [-4.027, 3.034, 0], size: [1.286, 1, 2.631] },
+      { type: "block", at: [-2.881, 2.756, 0], size: [1.286, 1, 2.631] },
+      { type: "block", at: [-1.735, 2.478, 0], size: [1.286, 1, 2.631] },
+      { type: "block", at: [1.997, 1.024, 0], size: [3.261, 1.891, 3.126] },
+      { type: "pillar", at: [-1.2, 0.773, -2.1], size: [0.7, 3.562, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.954, 0], [-3.454, 3.954, 0], [-2.308, 3.676, 0], [-1.161, 3.398, 0]] },
+      { points: [[0.516, 2.389, 0], [3.477, 2.389, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.777, 1.969, 0] },
+  },
+
+  {
+    name: "Der Kessel",
+    hint: "Die Kugel fällt durch das Loch – nur in der einen Drehung trifft sie es.",
+    startOffset: 1.456,
+    parts: [
+      { type: "ramp", from: [-4.6, 3.04, 0], to: [-1.826, 2.57, 0], width: 2.434 },
+      { type: "arch", at: [-3.074, 3.202, 0], r: 0.95 },
+      { type: "ring", at: [-0.381, 1.202, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "block", at: [2.229, -2.488, 0], size: [2.913, 1.94, 3.182] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.46, 0], [-1.826, 2.99, 0]] },
+      { points: [[-0.381, 2.122, 0], [-0.381, -0.314, 0]] },
+      { points: [[0.922, -1.098, 0], [3.536, -1.098, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [2.836, -1.518, 0] },
+  },
+
+  {
+    name: "Die Platte",
+    hint: "Beide Rampen müssen in dieselbe Richtung kippen.",
+    tip: "Tippen startet und stoppt die Kugel · Ziehen dreht",
+    tapToStop: true,
+    startOffset: -1.338,
+    parts: [
+      { type: "ramp", from: [-4.4, 2.366, 0], to: [-1.461, 1.937, 0], width: 2.838 },
+      { type: "arch", at: [-2.931, 2.571, 0], r: 0.95 },
+      { type: "ramp", from: [0.21, 0.932, 0], to: [2.929, 0.164, 0], width: 2.552 },
+    ],
+    tracks: [
+      { points: [[-4.4, 2.786, 0], [-1.461, 2.357, 0]] },
+      { points: [[0.21, 1.352, 0], [2.929, 0.584, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.229, 0.164, 0] },
+  },
+
+  {
+    name: "Das Fenster",
+    hint: "Zwei Tore, ein Weg: dreh sie auf eine Linie.",
+    startOffset: 1.205,
+    parts: [
+      { type: "block", at: [-2.723, 1.097, 0], size: [4.054, 1.847, 2.721] },
+      { type: "arch", at: [-3.6, 2.44, 0], r: 0.986 },
+      { type: "arch", at: [-1.9, 2.44, 0], r: 0.96 },
+      { type: "ramp", from: [0.68, 1.103, 0], to: [3.287, 0.646, 0], width: 2.738 },
+    ],
+    tracks: [
+      { points: [[-4.6, 2.44, 0], [-0.846, 2.44, 0]] },
+      { points: [[0.68, 1.523, 0], [3.287, 1.066, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.587, 0.646, 0] },
   },
 
   {
     name: "Die Furche",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: -0.973,
+    hint: "Drei Stücke, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -1.449,
     parts: [
-      { type: "ramp", from: [-4.8, 2.273, 0], to: [-1.8, 1.822, 0], width: 2.893 },
-      { type: "ramp", from: [-0.216, 0.871, 0], to: [2.586, 0.556, 0], width: 2.533 },
-      { type: "block", at: [6.185, -1.458, 0], size: [3.416, 1.575, 3.109] },
-      { type: "pillar", at: [-4, -0.081, -2.03], size: [0.7, 3.548, 0.7] },
-      { type: "pillar", at: [0.184, -1.363, -2.213], size: [0.7, 2.908, 0.7] },
+      { type: "pipe", from: [-4.6, 2.419, 0], to: [-2.144, 1.863, 0], r: 0.82 },
+      { type: "arch", at: [-3.372, 2.561, 0], r: 0.95 },
+      { type: "ramp", from: [-0.927, 1.132, 0], to: [1.592, 0.798, 0], width: 2.853 },
+      { type: "block", at: [4.221, -0.863, 0], size: [2.574, 1.527, 2.99] },
     ],
     tracks: [
-      { points: [[-4.8, 2.693, 0], [-1.8, 2.242, 0]] },
-      { points: [[-0.216, 1.291, 0], [2.586, 0.976, 0]] },
-      { points: [[4.627, -0.251, 0], [7.743, -0.251, 0]] },
+      { points: [[-4.6, 2.839, 0], [-2.144, 2.283, 0]] },
+      { points: [[-0.927, 1.552, 0], [1.592, 1.218, 0]] },
+      { points: [[3.084, 0.321, 0], [5.358, 0.321, 0]] },
     ],
     links: [
       [0, 1],
       [1, 2],
     ],
-    pin: { at: [7.043, -0.671, 0] },
+    pin: { at: [4.658, -0.099, 0] },
   },
 
   {
-    name: "Der Schatten",
-    hint: "Die Fuge ist im Bild deckungsgleich, im Raum aber nicht.",
-    startOffset: -1.153,
+    name: "Die Kante",
+    hint: "Block und Rampe finden nur in einer Drehung zusammen.",
+    startOffset: 1.203,
     parts: [
-      { type: "pipe", from: [-4.8, 2.666, 0], to: [-1.436, 1.913, 0], r: 0.898 },
-      { type: "pipe", from: [0.75, 0.599, 0], to: [3.599, -0.011, 0], r: 0.759 },
-      { type: "pillar", at: [-3.9, 0.254, -2.652], size: [0.7, 3.263, 0.7] },
+      { type: "block", at: [-2.703, 1.63, 0], size: [3.695, 1.78, 2.902] },
+      { type: "arch", at: [-2.533, 2.94, 0], r: 0.95 },
+      { type: "ramp", from: [0.889, 1.382, 0], to: [3.608, 0.905, 0], width: 2.43 },
+      { type: "pillar", at: [-4.5, 0.396, -2.1], size: [0.7, 3.689, 0.7] },
     ],
     tracks: [
-      { points: [[-4.8, 3.086, 0], [-1.436, 2.333, 0]] },
-      { points: [[0.75, 1.019, 0], [3.599, 0.409, 0]] },
+      { points: [[-4.4, 2.94, 0], [-1.005, 2.94, 0]] },
+      { points: [[0.889, 1.802, 0], [3.608, 1.325, 0]] },
     ],
     links: [
       [0, 1],
     ],
-    pin: { at: [3.049, 0.107, 0] },
+    pin: { at: [2.908, 0.905, 0] },
   },
 
   {
-    name: "Die Wand II",
-    hint: "Zwei Rampen – nur eine Drehung legt sie auf dieselbe Linie.",
-    startOffset: -0.937,
+    name: "Der Riss",
+    hint: "Zwei Halbrinnen – erst die richtige Drehung macht eine Bahn daraus.",
+    startOffset: -0.935,
     parts: [
-      { type: "ramp", from: [-4.8, 1.785, 0], to: [-1.635, 0.94, 0], width: 2.985 },
-      { type: "ramp", from: [-0.036, -0.021, 0], to: [3.309, -0.369, 0], width: 2.708 },
-      { type: "pillar", at: [-4.2, -0.829, -1.866], size: [0.7, 3.179, 0.7] },
+      { type: "pipe", from: [-4.3, 2.958, 0], to: [-1.235, 2.561, 0], r: 0.849 },
+      { type: "arch", at: [-2.768, 3.179, 0], r: 0.95 },
+      { type: "pipe", from: [0.397, 1.58, 0], to: [3.284, 1.19, 0], r: 0.856 },
     ],
     tracks: [
-      { points: [[-4.8, 2.205, 0], [-1.635, 1.36, 0]] },
-      { points: [[-0.036, 0.399, 0], [3.309, 0.051, 0]] },
+      { points: [[-4.3, 3.378, 0], [-1.235, 2.981, 0]] },
+      { points: [[0.397, 2, 0], [3.284, 1.61, 0]] },
     ],
     links: [
       [0, 1],
     ],
-    pin: { at: [2.709, -0.307, 0] },
+    pin: { at: [2.684, 1.19, 0] },
   },
 
   {
-    name: "Der Bogen II",
-    hint: "Zwei Fugen auf einmal – eine Drehung muss beide treffen.",
-    startOffset: 1.093,
+    name: "Der Halt",
+    hint: "Zweimal anhalten und weiterdrehen – jede Fuge braucht ihre eigene Vierteldrehung.",
+    tip: "Tippen startet · Tippen stoppt · dann neu drehen",
+    tapToStop: true,
+    launchSpeed: 2.6,
+    startOffset: -1.028,
     parts: [
-      { type: "ramp", from: [-4.8, 2.953, 0], to: [-1.938, 2.495, 0], width: 2.743 },
-      { type: "ramp", from: [-0.125, 1.405, 0], to: [2.817, 0.876, 0], width: 2.702 },
-      { type: "block", at: [5.842, -1.084, 0], size: [3.044, 1.934, 2.805] },
-      { type: "pillar", at: [-4, 0.16, -2.113], size: [0.7, 4.426, 0.7] },
-      { type: "pillar", at: [0.275, -1.079, -2.378], size: [0.7, 3.409, 0.7] },
+      { type: "block", at: [-3.65, 1.98, 0], size: [2.6, 1.6, 2.9] },
+      { type: "arch", at: [-3.65, 3.2, 0], r: 0.95 },
+      { type: "block", at: [0.098, 1.38, 0], size: [3, 1.3, 2.9] },
+      { type: "block", at: [2.698, 0.73, -1.165], size: [2.8, 1.2, 2.9] },
+      { type: "ramp", from: [5.112, 0.63, -1.165], to: [7.712, 0.13, -1.165], width: 2.901 },
     ],
     tracks: [
-      { points: [[-4.8, 3.373, 0], [-1.938, 2.915, 0]] },
-      { points: [[-0.125, 1.825, 0], [2.817, 1.296, 0]] },
-      { points: [[4.47, 0.303, 0], [7.214, 0.303, 0]] },
+      { points: [[-4.8, 3.2, 0], [-2.5, 3.2, 0]] },
+      { points: [[-1.252, 2.45, 0], [1.448, 2.45, 0]] },
+      { points: [[1.448, 1.75, -1.165], [3.948, 1.75, -1.165]] },
+      { points: [[5.112, 1.05, -1.165], [7.712, 0.55, -1.165]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ],
+    phases: [0, 1, 2],
+    pin: { at: [7.012, 0.13, -1.165] },
+  },
+
+  {
+    name: "Die Stiege",
+    hint: "Die Treppe endet in der Luft – das Landestück wartet woanders.",
+    startOffset: -1.143,
+    parts: [
+      { type: "block", at: [4.051, 2.471, 0], size: [1.238, 1, 2.448] },
+      { type: "block", at: [2.954, 2.209, 0], size: [1.238, 1, 2.448] },
+      { type: "block", at: [1.856, 1.947, 0], size: [1.238, 1, 2.448] },
+      { type: "block", at: [-1.706, 0.568, 0], size: [3.041, 1.785, 2.984] },
+      { type: "pillar", at: [1.2, 0.399, -2.1], size: [0.7, 3.184, 0.7] },
+    ],
+    tracks: [
+      { points: [[4.6, 3.391, 0], [3.502, 3.391, 0], [2.405, 3.129, 0], [1.307, 2.867, 0]] },
+      { points: [[-0.335, 1.88, 0], [-3.076, 1.88, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [-2.376, 1.46, 0] },
+  },
+
+  {
+    name: "Der Spalt",
+    hint: "Beide Rampen müssen in dieselbe Richtung kippen.",
+    startOffset: 1.01,
+    parts: [
+      { type: "ramp", from: [-4.4, 3.023, 0], to: [-1.299, 2.416, 0], width: 2.76 },
+      { type: "arch", at: [-2.85, 3.139, 0], r: 0.95 },
+      { type: "ramp", from: [0.215, 1.506, 0], to: [2.958, 1.098, 0], width: 2.481 },
+    ],
+    tracks: [
+      { points: [[-4.4, 3.443, 0], [-1.299, 2.836, 0]] },
+      { points: [[0.215, 1.926, 0], [2.958, 1.518, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.258, 1.098, 0] },
+  },
+
+  {
+    name: "Der Steg",
+    hint: "Ein langer Lauf, eine Fuge, ein steiler Schluss.",
+    startOffset: -1.108,
+    parts: [
+      { type: "block", at: [-2.671, 1.905, 0], size: [4.557, 1.719, 3.266] },
+      { type: "arch", at: [-2.246, 3.184, 0], r: 0.95 },
+      { type: "ramp", from: [1.359, 1.621, 0], to: [4.552, 0.698, 0], width: 2.484 },
+    ],
+    tracks: [
+      { points: [[-4.8, 3.184, 0], [-0.543, 3.184, 0]] },
+      { points: [[1.359, 2.041, 0], [4.552, 1.118, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.852, 0.698, 0] },
+  },
+
+  {
+    name: "Das Nadelöhr",
+    hint: "Die Kugel fällt durch das Loch – nur in der einen Drehung trifft sie es.",
+    startOffset: -0.909,
+    parts: [
+      { type: "ramp", from: [-4.6, 3.289, 0], to: [-1.849, 2.885, 0], width: 2.622 },
+      { type: "arch", at: [-3.087, 3.487, 0], r: 0.95 },
+      { type: "ring", at: [-0.31, 1.46, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "block", at: [2.034, -1.951, 0], size: [2.908, 1.511, 2.725] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.709, 0], [-1.849, 3.305, 0]] },
+      { points: [[-0.31, 2.38, 0], [-0.31, -0.151, 0]] },
+      { points: [[0.73, -0.776, 0], [3.337, -0.776, 0]] },
     ],
     links: [
       [0, 1],
       [1, 2],
     ],
-    pin: { at: [6.514, -0.117, 0] },
+    pin: { at: [2.637, -1.196, 0] },
   },
 
   {
-    name: "Die Auflage",
-    hint: "Beide Teile müssen in dieselbe Richtung kippen – dann rollt sie durch.",
-    startOffset: 0.597,
+    name: "Der schmale Weg",
+    hint: "Ein schmaler Grat: die Kugel braucht die richtige Flucht.",
+    tip: "Tippen startet und stoppt die Kugel · Ziehen dreht",
+    tapToStop: true,
+    startOffset: -1.061,
     parts: [
-      { type: "block", at: [-3.193, 0.819, 0], size: [3.514, 1.831, 2.836] },
-      { type: "ramp", from: [0.262, 0.625, 0], to: [3.079, 0.045, 0], width: 2.868 },
-      { type: "pillar", at: [-3.8, -0.451, -2.181], size: [0.7, 2.811, 0.7] },
+      { type: "block", at: [-2.65, 1.855, 0], size: [3.399, 2.431, 1.114] },
+      { type: "arch", at: [-2.65, 3.491, 0], r: 0.95 },
+      { type: "ramp", from: [0.267, 2.249, 0], to: [2.884, 1.587, 0], width: 1.171 },
+      { type: "pillar", at: [-3.2, 0.814, -2.1], size: [0.7, 4.554, 0.7] },
+      { type: "pillar", at: [-0.2, 0.634, -2.1], size: [0.7, 3.915, 0.7] },
     ],
     tracks: [
-      { points: [[-4.8, 2.155, 0], [-1.586, 2.155, 0]] },
-      { points: [[0.262, 1.045, 0], [3.079, 0.465, 0]] },
+      { points: [[-4.2, 3.491, 0], [-1.101, 3.491, 0]] },
+      { points: [[0.267, 2.669, 0], [2.884, 2.007, 0]] },
     ],
     links: [
       [0, 1],
     ],
-    pin: { at: [2.479, 0.168, 0] },
+    pin: { at: [2.184, 1.587, 0] },
   },
 
   {
-    name: "Der Ausblick",
-    hint: "Erst die Fuge, dann das Loch: die Kugel fällt durch den Ring.",
-    startOffset: -1.385,
+    name: "Die Biegung",
+    hint: "Drei Stücke, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -1.434,
     parts: [
-      { type: "ramp", from: [-4.8, 2.753, 0], to: [-1.841, 1.895, 0], width: 2.644 },
-      { type: "ring", at: [-0.387, -0.758, 0], size: [2.2, 2.2, 2.2], hole: 0.95 },
-      { type: "pillar", at: [-0.387, -3.158, 0], size: [0.8, 2.6, 0.8] },
-      { type: "block", at: [2.677, -4.484, 0], size: [3.376, 1.778, 3.159] },
-      { type: "pillar", at: [-4, 0.29, -1.907], size: [0.7, 3.767, 0.7] },
+      { type: "ramp", from: [4.6, 2.642, 0], to: [2.24, 2.164, 0], width: 2.433 },
+      { type: "arch", at: [3.42, 2.823, 0], r: 0.95 },
+      { type: "block", at: [-0.455, 0.459, 0], size: [2.898, 1.732, 3.152] },
+      { type: "pipe", from: [-2.816, 0.687, 0], to: [-5.114, 0.214, 0], r: 0.891 },
     ],
     tracks: [
-      { points: [[-4.8, 3.173, 0], [-1.841, 2.315, 0]] },
-      { points: [[-0.387, 1.442, 0], [-0.387, 0.342, 0], [-0.387, -0.758, 0], [-0.387, -2.258, 0]] },
-      { points: [[1.139, -3.175, 0], [4.215, -3.175, 0]] },
+      { points: [[4.6, 3.062, 0], [2.24, 2.584, 0]] },
+      { points: [[0.844, 1.745, 0], [-1.754, 1.745, 0]] },
+      { points: [[-2.816, 1.107, 0], [-5.114, 0.634, 0]] },
     ],
     links: [
       [0, 1],
       [1, 2],
     ],
-    pin: { at: [3.515, -3.595, 0] },
+    pin: { at: [-4.414, 0.214, 0] },
+  },
+
+  {
+    name: "Der Überhang",
+    hint: "Block und Rampe finden nur in einer Drehung zusammen.",
+    startOffset: 1.366,
+    parts: [
+      { type: "block", at: [-2.799, 1.411, 0], size: [3.503, 2.02, 3.279] },
+      { type: "arch", at: [-2.638, 2.841, 0], r: 0.95 },
+      { type: "ramp", from: [0.166, 1.601, 0], to: [2.969, 1.136, 0], width: 2.871 },
+      { type: "pillar", at: [-4.5, -0.043, -2.1], size: [0.7, 4.367, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.4, 2.841, 0], [-1.197, 2.841, 0]] },
+      { points: [[0.166, 2.021, 0], [2.969, 1.556, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.269, 1.136, 0] },
+  },
+
+  {
+    name: "Der Durchblick",
+    hint: "Zwei Tore, ein Weg: dreh sie auf eine Linie.",
+    startOffset: 0.876,
+    parts: [
+      { type: "block", at: [-2.707, 1.384, 0], size: [4.086, 1.945, 3.277] },
+      { type: "arch", at: [-3.6, 2.777, 0], r: 0.955 },
+      { type: "arch", at: [-1.9, 2.777, 0], r: 0.94 },
+      { type: "ramp", from: [0.983, 1.277, 0], to: [3.761, 0.874, 0], width: 2.578 },
+    ],
+    tracks: [
+      { points: [[-4.6, 2.777, 0], [-0.814, 2.777, 0]] },
+      { points: [[0.983, 1.697, 0], [3.761, 1.294, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.061, 0.874, 0] },
+  },
+
+  {
+    name: "Der Sturz",
+    hint: "Hoch oben geht es los – und tief hinunter.",
+    startOffset: 1.391,
+    parts: [
+      { type: "block", at: [-3.196, 3.644, 0], size: [2.708, 2.689, 2.748] },
+      { type: "arch", at: [-3.196, 5.408, 0], r: 0.95 },
+      { type: "ring", at: [0.759, 2.834, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "ramp", from: [2.247, 0.024, 0], to: [4.968, -0.535, 0], width: 2.6 },
+    ],
+    tracks: [
+      { points: [[-4.4, 5.408, 0], [-1.992, 5.408, 0]] },
+      { points: [[0.759, 3.754, 0], [0.759, 1.339, 0]] },
+      { points: [[2.247, 0.444, 0], [4.968, -0.115, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [4.268, -0.535, 0] },
+  },
+
+  {
+    name: "Die Wende",
+    hint: "Vor der zweiten Fuge antippen, eine Vierteldrehung weiter, wieder antippen.",
+    tip: "Tippen startet · Tippen stoppt · dann drehen und weiter",
+    tapToStop: true,
+    launchSpeed: 2.9,
+    startOffset: 1.547,
+    parts: [
+      { type: "block", at: [3.322, 1.272, 0], size: [2.857, 1.862, 3.003] },
+      { type: "arch", at: [3.194, 2.623, 0], r: 0.95 },
+      { type: "block", at: [-0.802, 0.618, 0], size: [3.328, 1.57, 3.043] },
+      { type: "ramp", from: [-2.316, 0.687, -1.191], to: [-5.196, 0.258, -1.191], width: 2.575 },
+    ],
+    tracks: [
+      { points: [[4.6, 2.623, 0], [2.043, 2.623, 0]] },
+      { points: [[0.712, 1.823, 0], [-2.316, 1.823, 0]] },
+      { points: [[-2.316, 1.107, -1.191], [-5.196, 0.678, -1.191]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    phases: [0, 1],
+    pin: { at: [-4.496, 0.258, -1.191] },
+  },
+
+  {
+    name: "Der Bogen",
+    hint: "Beide Rampen müssen in dieselbe Richtung kippen.",
+    startOffset: -1.185,
+    parts: [
+      { type: "ramp", from: [-4.4, 2.182, 0], to: [-1.287, 1.72, 0], width: 2.483 },
+      { type: "arch", at: [-2.843, 2.371, 0], r: 0.95 },
+      { type: "ramp", from: [0.916, 0.396, 0], to: [3.659, -0.211, 0], width: 2.574 },
+    ],
+    tracks: [
+      { points: [[-4.4, 2.602, 0], [-1.287, 2.14, 0]] },
+      { points: [[0.916, 0.816, 0], [3.659, 0.209, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.959, -0.211, 0] },
+  },
+
+  {
+    name: "Die Terrasse",
+    hint: "Ein langer Lauf, eine Fuge, ein steiler Schluss.",
+    tip: "Tippen startet und stoppt die Kugel · Ziehen dreht",
+    tapToStop: true,
+    startOffset: 0.908,
+    parts: [
+      { type: "block", at: [-2.736, 1.814, 0], size: [4.428, 1.626, 3.226] },
+      { type: "arch", at: [-2.323, 3.047, 0], r: 0.95 },
+      { type: "ramp", from: [1.069, 1.581, 0], to: [4.262, 0.788, 0], width: 2.452 },
+    ],
+    tracks: [
+      { points: [[-4.8, 3.047, 0], [-0.672, 3.047, 0]] },
+      { points: [[1.069, 2.001, 0], [4.262, 1.208, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.562, 0.788, 0] },
+  },
+
+  {
+    name: "Die Furt",
+    hint: "Zwei Halbrinnen – erst die richtige Drehung macht eine Bahn daraus.",
+    startOffset: -1.069,
+    parts: [
+      { type: "pipe", from: [-4.3, 2.177, 0], to: [-1.315, 1.803, 0], r: 0.899 },
+      { type: "arch", at: [-2.808, 2.41, 0], r: 0.95 },
+      { type: "pipe", from: [0.757, 0.558, 0], to: [3.756, 0.185, 0], r: 0.896 },
+    ],
+    tracks: [
+      { points: [[-4.3, 2.597, 0], [-1.315, 2.223, 0]] },
+      { points: [[0.757, 0.978, 0], [3.756, 0.605, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [3.156, 0.185, 0] },
+  },
+
+  {
+    name: "Die Schwellen",
+    hint: "Die Treppe endet in der Luft – das Landestück wartet woanders.",
+    startOffset: 1.527,
+    parts: [
+      { type: "block", at: [-4.072, 2.818, 0], size: [1.195, 1, 2.707] },
+      { type: "block", at: [-3.017, 2.525, 0], size: [1.195, 1, 2.707] },
+      { type: "block", at: [-1.962, 2.231, 0], size: [1.195, 1, 2.707] },
+      { type: "block", at: [1.807, 0.925, 0], size: [3.149, 1.428, 3.023] },
+      { type: "pillar", at: [-1.2, 0.692, -2.1], size: [0.7, 3.292, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.738, 0], [-3.545, 3.738, 0], [-2.489, 3.445, 0], [-1.434, 3.151, 0]] },
+      { points: [[0.383, 2.059, 0], [3.231, 2.059, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.531, 1.639, 0] },
+  },
+
+  {
+    name: "Die Schüssel",
+    hint: "Die Kugel fällt durch das Loch – nur in der einen Drehung trifft sie es.",
+    startOffset: 1.071,
+    parts: [
+      { type: "ramp", from: [-4.6, 3.227, 0], to: [-1.65, 2.913, 0], width: 2.836 },
+      { type: "arch", at: [-2.978, 3.474, 0], r: 0.95 },
+      { type: "ring", at: [-0.459, 1.697, 0], size: [2.3, 1, 2.3], hole: 0.95 },
+      { type: "block", at: [2.303, -1.952, 0], size: [3.019, 1.735, 2.991] },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.647, 0], [-1.65, 3.333, 0]] },
+      { points: [[-0.459, 2.617, 0], [-0.459, 0.178, 0]] },
+      { points: [[0.943, -0.665, 0], [3.662, -0.665, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [2.962, -1.085, 0] },
+  },
+
+  {
+    name: "Der Knick",
+    hint: "Drei Stücke, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -0.904,
+    parts: [
+      { type: "pipe", from: [-4.6, 3.155, 0], to: [-2.036, 2.846, 0], r: 0.821 },
+      { type: "arch", at: [-3.318, 3.421, 0], r: 0.95 },
+      { type: "block", at: [0.503, 1.118, 0], size: [2.623, 1.8, 3.009] },
+      { type: "ramp", from: [3.016, 1.206, 0], to: [5.342, 0.85, 0], width: 2.85 },
+    ],
+    tracks: [
+      { points: [[-4.6, 3.575, 0], [-2.036, 3.266, 0]] },
+      { points: [[-0.659, 2.438, 0], [1.664, 2.438, 0]] },
+      { points: [[3.016, 1.626, 0], [5.342, 1.27, 0]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+    ],
+    pin: { at: [4.642, 0.85, 0] },
+  },
+
+  {
+    name: "Die Naht",
+    hint: "Block und Rampe finden nur in einer Drehung zusammen.",
+    startOffset: 0.964,
+    parts: [
+      { type: "block", at: [-2.987, 1.896, 0], size: [3.126, 1.69, 3.335] },
+      { type: "arch", at: [-2.846, 3.161, 0], r: 0.95 },
+      { type: "ramp", from: [0.365, 1.576, 0], to: [3.13, 1.097, 0], width: 2.717 },
+      { type: "pillar", at: [-4.5, 0.319, -2.1], size: [0.7, 4.285, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.4, 3.161, 0], [-1.574, 3.161, 0]] },
+      { points: [[0.365, 1.996, 0], [3.13, 1.517, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.43, 1.097, 0] },
+  },
+
+  {
+    name: "Der Abschied",
+    hint: "Beide Rampen müssen in dieselbe Richtung kippen.",
+    startOffset: -0.924,
+    parts: [
+      { type: "ramp", from: [-4.4, 2.212, 0], to: [-1.469, 1.743, 0], width: 2.622 },
+      { type: "arch", at: [-2.934, 2.397, 0], r: 0.95 },
+      { type: "ramp", from: [0.585, 0.508, 0], to: [3.337, -0.153, 0], width: 2.924 },
+    ],
+    tracks: [
+      { points: [[-4.4, 2.632, 0], [-1.469, 2.163, 0]] },
+      { points: [[0.585, 0.928, 0], [3.337, 0.267, 0]] },
+    ],
+    links: [
+      [0, 1],
+    ],
+    pin: { at: [2.637, -0.153, 0] },
+  },
+
+  {
+    name: "Der zweite Blick",
+    hint: "Zweimal anhalten und weiterdrehen – jede Fuge braucht ihre eigene Vierteldrehung.",
+    tip: "Tippen startet · Tippen stoppt · dann neu drehen",
+    tapToStop: true,
+    launchSpeed: 2.6,
+    startOffset: -0.963,
+    parts: [
+      { type: "block", at: [3.65, 1.98, 0], size: [2.6, 1.6, 2.9] },
+      { type: "arch", at: [3.65, 3.2, 0], r: 0.95 },
+      { type: "block", at: [-0.098, 1.38, 0], size: [3, 1.3, 2.9] },
+      { type: "block", at: [-2.698, 0.73, -1.165], size: [2.8, 1.2, 2.9] },
+      { type: "ramp", from: [-5.112, 0.63, -1.165], to: [-7.712, 0.13, -1.165], width: 2.535 },
+    ],
+    tracks: [
+      { points: [[4.8, 3.2, 0], [2.5, 3.2, 0]] },
+      { points: [[1.252, 2.45, 0], [-1.448, 2.45, 0]] },
+      { points: [[-1.448, 1.75, -1.165], [-3.948, 1.75, -1.165]] },
+      { points: [[-5.112, 1.05, -1.165], [-7.712, 0.55, -1.165]] },
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ],
+    phases: [0, 1, 2],
+    pin: { at: [-7.012, 0.13, -1.165] },
   },
 ];
