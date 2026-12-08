@@ -362,14 +362,6 @@ ball.add(ballGloss);
 const pinGroup = new THREE.Group();
 world.add(pinGroup);
 
-const linkRing = new THREE.Mesh(
-  new THREE.TorusGeometry(0.55, 0.035, 6, 28),
-  new THREE.MeshBasicMaterial({ color: COLORS.accent, transparent: true, opacity: 0.75 })
-);
-linkRing.rotation.x = Math.PI / 2;
-linkRing.visible = false;
-world.add(linkRing);
-
 const handleIcon = new THREE.Mesh(
   new THREE.TorusGeometry(0.34, 0.032, 6, 26),
   new THREE.MeshBasicMaterial({ color: COLORS.accent })
@@ -393,6 +385,8 @@ const state = {
   pinTilt: 0,
   pinAxis: new THREE.Vector3(0, 0, 1),
   winTimer: 0,
+  seam: null, // weicher Übergang zwischen zwei Fugen
+  appear: 0, // Einblend-Fortschritt der Kugel beim Levelstart
 };
 
 let level = null;
@@ -552,7 +546,7 @@ function loadLevel(index) {
 
   // Welt leeren (Kugel, Pin, Icons bleiben erhalten)
   for (const child of [...world.children]) {
-    if (child === ball || child === pinGroup || child === linkRing || child === handleIcon) continue;
+    if (child === ball || child === pinGroup || child === handleIcon) continue;
     world.remove(child);
     child.geometry?.dispose?.();
   }
@@ -594,6 +588,8 @@ function resetBall() {
   state.still = 0;
   state.len = level.curveLens[0];
   state.mode = "aim";
+  state.seam = null;
+  state.appear = 0;
   const p = level.curves[0].getPointAt(0);
   ball.position.copy(p);
   ball.quaternion.identity();
@@ -633,27 +629,19 @@ function linkTarget(from) {
   return -1;
 }
 
-/** Ring an der Fuge zeigen, solange sie verbunden ist (Feedback). */
-function updateLinkRing() {
-  world.updateMatrixWorld();
-  for (const [a, b] of level.links) {
-    const p1 = screenOf(trackEnd(a));
-    const p2 = screenOf(trackStart(b));
-    if (Math.hypot(p1.x - p2.x, p1.y - p2.y) < LINK_TOLERANCE_PX) {
-      linkRing.position.copy(trackEnd(a)).lerp(trackStart(b), 0.5);
-      linkRing.visible = true;
-      return;
-    }
-  }
-  linkRing.visible = false;
-}
-
 /* --------------------------------------------------- 6. Kugel & Physik */
 
 const _tan = new THREE.Vector3();
 const _axis = new THREE.Vector3();
+const _tanS = new THREE.Vector3();
+const _axisS = new THREE.Vector3();
 
 function stepBall(dt) {
+  if (state.seam) {
+    stepSeam(dt);
+    return;
+  }
+
   const curve = level.curves[state.track];
   const len = level.curveLens[state.track];
   state.len = len;
@@ -698,18 +686,79 @@ function syncBall() {
   ball.position.copy(level.curves[state.track].getPointAt(state.u));
 }
 
-/** Fugen-Ende erreicht: weiter auf dem nächsten Track oder abstürzen. */
+/** Fugen-Ende erreicht: weich auf den nächsten Track oder abstürzen. */
 function handleTrackExit() {
   const next = linkTarget(state.track);
   if (next >= 0) {
-    state.track = next;
-    state.u = 0;
-    state.v = Math.max(1.2, state.v * 0.92);
-    syncBall();
-    Sfx.blip();
+    beginSeam(next);
     return;
   }
   startFall();
+}
+
+/**
+ * Nahtloser Fugen-Übergang.
+ *
+ * Die beiden Bahnen treffen sich im Bild an derselben Stelle, liegen im Raum
+ * aber um die Fugenbreite auseinander (parallel zur Kamera, also scheinbar
+ * deckungsgleich). Statt die Kugel dorthin zu springen, läuft sie die Lücke
+ * als weiche Kubik-Kurve ab, deren Anfangs- und Endrichtung die Tangenten der
+ * beiden Bahnen sind. Dadurch gibt es weder Positionssprung noch Knick in der
+ * Rollrichtung – der Übergang wirkt wie eine einzige durchgehende Rinne.
+ */
+function beginSeam(next) {
+  const from = trackEnd(state.track).clone();
+  const to = trackStart(next).clone();
+  const gap = from.distanceTo(to);
+  const tanOut = level.curves[state.track].getTangentAt(1).normalize();
+  const tanIn = level.curves[next].getTangentAt(0).normalize();
+
+  state.track = next;
+  state.u = 0;
+
+  if (gap < 0.02) {
+    state.seam = null;
+    syncBall();
+    return;
+  }
+
+  const k = gap / 3;
+  const curve = new THREE.CubicBezierCurve3(
+    from,
+    from.clone().addScaledVector(tanOut, k),
+    to.clone().addScaledVector(tanIn, -k),
+    to
+  );
+  state.seam = {
+    curve,
+    len: Math.max(0.05, curve.getLength()),
+    u: 0,
+    speed: Math.max(1.4, state.v),
+  };
+}
+
+function stepSeam(dt) {
+  const s = state.seam;
+  const ds = s.speed * dt;
+  s.u = Math.min(1, s.u + ds / s.len);
+
+  s.curve.getTangentAt(s.u, _tanS).normalize();
+  ball.position.copy(s.curve.getPointAt(s.u));
+
+  // Kugel dreht sich passend zur Kurvenrichtung weiter
+  _axisS.crossVectors(UP, _tanS).normalize();
+  if (_axisS.lengthSq() > 0.5) {
+    ball.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(_axisS, ds / BALL_R));
+  }
+
+  checkHit();
+
+  if (s.u >= 1) {
+    state.seam = null;
+    state.v = s.speed;
+    state.u = 0;
+    syncBall();
+  }
 }
 
 function startFall() {
@@ -729,12 +778,12 @@ function stepFall(dt) {
 }
 
 function checkHit() {
-  const pinPos = new THREE.Vector3(
-    level.pin.at[0],
-    level.pin.at[1] + 0.5,
-    level.pin.at[2]
-  );
-  if (ball.position.distanceTo(pinPos) < 0.95) {
+  // Treffer nur auf Höhe der Kugelbahn: der Pin ist fast zwei Einheiten hoch,
+  // eine reine Kugel-Distanz würde auch Bahnen treffen, die darüber verlaufen.
+  const dx = ball.position.x - level.pin.at[0];
+  const dz = ball.position.z - level.pin.at[2];
+  const dy = ball.position.y - (level.pin.at[1] + BALL_R);
+  if (Math.hypot(dx, dz) < 0.55 && Math.abs(dy) < 0.55) {
     win();
   }
 }
@@ -879,10 +928,6 @@ const Sfx = {
     this.tone(80, 0.35, 0.16, "sine", 0.02);
   },
 
-  blip() {
-    this.tone(660, 0.1, 0.05, "sine");
-  },
-
   success() {
     [523.25, 659.25, 783.99].forEach((f, i) => this.tone(f, 0.42, 0.12, "sine", 0.14 * i + 0.1));
   },
@@ -916,7 +961,7 @@ function showWinOverlay() {
   const last = state.index === LEVELS.length - 1;
   ovTitle.textContent = last ? "Alle Level geschafft" : "Level geschafft";
   ovText.textContent = last
-    ? "Alle fünf Illusionen sind besiegt. Nochmal von vorn?"
+    ? `Alle ${LEVELS.length} Illusionen sind besiegt. Nochmal von vorn?`
     : "Der Pin ist gefallen. Bereit für die nächste Illusion?";
   ovBtn.textContent = last ? "Von vorn" : "Weiter";
   overlay.classList.remove("hidden");
@@ -1071,7 +1116,6 @@ canvas.addEventListener("pointermove", (e) => {
   const dx = e.clientX - lastX;
   lastX = e.clientX;
   world.rotation.y += dx * 0.011;
-  updateLinkRing();
 });
 
 function endDrag(e) {
@@ -1099,7 +1143,6 @@ function snapRotation() {
     }
   }
   if (best !== null) rotTarget = best;
-  updateLinkRing();
 }
 
 function launch() {
@@ -1120,7 +1163,6 @@ function updateRotation(dt) {
       world.rotation.y = rotTarget;
       rotTarget = null;
     }
-    updateLinkRing();
   }
 }
 
@@ -1139,6 +1181,15 @@ function update(dt) {
 
   updatePin(dt);
   updateConfetti(dt);
+
+  // Kugel beim Levelstart weich einblenden statt hart zu erscheinen
+  if (state.appear < 1) {
+    state.appear = Math.min(1, state.appear + dt * 3.2);
+    const t = 1 - (1 - state.appear) * (1 - state.appear);
+    ball.scale.setScalar(0.35 + 0.65 * t);
+  } else if (ball.scale.x !== 1) {
+    ball.scale.setScalar(1);
+  }
 
   // Dreh-Icon neben der Kugel
   handleIcon.visible = state.mode === "aim";
