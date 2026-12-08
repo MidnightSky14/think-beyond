@@ -15,7 +15,7 @@
  */
 
 import * as THREE from "three";
-import { LEVELS } from "./levels.js";
+import { LEVELS } from "./levels.js?v=neon5";
 
 /* ---------------------------------------------------------- 1. Konstanten */
 
