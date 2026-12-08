@@ -15,7 +15,7 @@
  */
 
 import * as THREE from "three";
-import { LEVELS } from "./levels.js?v=neon6";
+import { LEVELS } from "./levels.js?v=neon8";
 
 /* ---------------------------------------------------------- 1. Konstanten */
 
@@ -1017,7 +1017,7 @@ const menuBtn = document.getElementById("menuBtn");
 let selectedLevel = 0;
 
 /** Level-Chips wie im alten Menü: Nummer + Name, aktuelles Level markiert. */
-function renderLevelChips() {
+function renderLevelChips(center = false) {
   levelRow.innerHTML = "";
   LEVELS.forEach((lv, i) => {
     const b = document.createElement("button");
@@ -1031,6 +1031,17 @@ function renderLevelChips() {
     });
     levelRow.append(b);
   });
+
+  // Bei 58 Leveln liegt die aktuelle Auswahl sonst außerhalb des Sichtfelds
+  if (center) {
+    const active = levelRow.querySelector(".chip.active");
+    if (active) {
+      levelRow.scrollTop = Math.max(
+        0,
+        active.offsetTop - levelRow.clientHeight / 2 + active.offsetHeight / 2
+      );
+    }
+  }
 }
 
 function updateMenuSelect() {
@@ -1044,7 +1055,7 @@ function openMenu() {
   levelsBtn.classList.remove("hidden");
   backBtn.classList.add("hidden");
   menuSelect.classList.remove("hidden");
-  renderLevelChips();
+  renderLevelChips(true);
   updateMenuSelect();
   menuEl.classList.remove("hidden");
 }
@@ -1055,7 +1066,7 @@ function openLevels() {
   levelsBtn.classList.add("hidden");
   backBtn.classList.remove("hidden");
   menuSelect.classList.add("hidden");
-  renderLevelChips();
+  renderLevelChips(true);
   menuEl.classList.remove("hidden");
 }
 

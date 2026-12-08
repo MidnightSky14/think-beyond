@@ -66,6 +66,7 @@ body {
 
 #lvlNum {
   font-size: 10px;
+  white-space: nowrap;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: rgba(150, 226, 255, 0.6);
@@ -308,6 +309,10 @@ button:focus-visible {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
+  max-height: 30vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
 }
 
 #menu .chip {
