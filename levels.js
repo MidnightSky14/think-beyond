@@ -140,4 +140,70 @@ export const LEVELS = [
     links: [[0, 1], [1, 2]],
     pin: { at: [5.6, -2.7, 0] },
   },
+
+  // ---------------------------------------------------------------- Level 6
+  {
+    name: "Der Doppelsprung",
+    hint: "Zwei Fugen auf einmal – beide Rampen müssen in dieselbe Richtung kippen.",
+    startOffset: -0.7,
+    parts: [
+      { type: "block", at: [-3.6, 1.9, 0], size: [4.6, 2.0, 3.2] },
+      { type: "ramp", from: [0.7, 1.7, 0], to: [3.3, 0.95, 0], width: 2.6 },
+      { type: "ramp", from: [4.96, -0.05, 0], to: [7.4, -0.05, 0], width: 2.4 },
+      { type: "block", at: [6.2, -0.95, 0], size: [2.6, 1.8, 3.0] },
+      { type: "pillar", at: [-1.0, 0.5, -2.6], size: [0.7, 4.2, 0.7] },
+      { type: "pillar", at: [3.0, -1.4, -2.2], size: [0.7, 3.2, 0.7] },
+    ],
+    tracks: [
+      { points: [[-5.4, 3.32, 0], [-1.3, 3.32, 0]] },
+      { points: [[0.7, 2.12, 0], [3.3, 1.37, 0]] },
+      { points: [[4.96, 0.37, 0], [7.4, 0.37, 0]] },
+    ],
+    links: [[0, 1], [1, 2]],
+    pin: { at: [6.6, -0.05, 0] },
+  },
+
+  // ---------------------------------------------------------------- Level 7
+  {
+    name: "Der Durchlass",
+    hint: "Die Kugel fällt durch das Loch – nur in der einen Drehung trifft sie es.",
+    startOffset: 1.35,
+    parts: [
+      { type: "block", at: [-3.0, 1.9, 0], size: [4.0, 2.0, 3.0] },
+      { type: "ring", at: [0.96, 1.0, 0], size: [2.4, 2.4, 2.4], hole: 0.95 },
+      { type: "pillar", at: [0.96, -1.6, 0], size: [0.8, 2.8, 0.8] },
+      { type: "block", at: [3.4, -1.8, 0], size: [3.6, 1.8, 3.0] },
+      { type: "pillar", at: [-4.4, -1.2, -2.2], size: [0.7, 4.0, 0.7] },
+    ],
+    tracks: [
+      { points: [[-4.8, 3.32, 0], [-1.4, 3.32, 0]] },
+      { points: [[0.96, 1.9, 0], [0.96, 1.0, 0], [0.96, 0.0, 0]] },
+      { points: [[1.76, -0.48, 0], [5.0, -0.48, 0]] },
+    ],
+    links: [[0, 1], [1, 2]],
+    pin: { at: [4.5, -0.9, 0] },
+  },
+
+  // ---------------------------------------------------------------- Level 8
+  {
+    name: "Die Kaskade",
+    hint: "Drei Bahnen, zwei Fugen – eine Drehung muss beide treffen.",
+    startOffset: -1.2,
+    parts: [
+      { type: "ramp", from: [-5.2, 3.98, 0], to: [-2.0, 3.18, 0], width: 2.6 },
+      { type: "ramp", from: [-0.17, 2.08, 0], to: [2.6, 1.28, 0], width: 2.5 },
+      { type: "ramp", from: [4.26, 0.28, 0], to: [6.9, 0.28, 0], width: 2.4 },
+      { type: "block", at: [5.8, -0.62, 0], size: [2.6, 1.8, 3.0] },
+      { type: "pillar", at: [-2.6, -1.0, -2.4], size: [0.7, 5.0, 0.7] },
+      { type: "pillar", at: [1.2, -1.2, -2.0], size: [0.7, 4.6, 0.7] },
+      { type: "pillar", at: [4.0, -0.2, -2.2], size: [0.6, 3.4, 0.6] },
+    ],
+    tracks: [
+      { points: [[-5.0, 4.4, 0], [-2.0, 3.6, 0]] },
+      { points: [[-0.17, 2.5, 0], [2.6, 1.7, 0]] },
+      { points: [[4.26, 0.7, 0], [7.2, 0.7, 0]] },
+    ],
+    links: [[0, 1], [1, 2]],
+    pin: { at: [6.2, 0.28, 0] },
+  },
 ];
