@@ -15,7 +15,7 @@
  */
 
 import * as THREE from "three";
-import { LEVELS } from "./levels.js?v=neon8";
+import { LEVELS } from "./levels.js?v=neon10";
 
 /* ---------------------------------------------------------- 1. Konstanten */
 
@@ -283,6 +283,14 @@ function makeHook(at, r) {
   return mesh;
 }
 
+/** Stehender Bogen (Tor), durch das die Kugel rollt. */
+function makeArch(at, r) {
+  const mesh = new THREE.Mesh(new THREE.TorusGeometry(r, 0.085, 8, 28), MAT.side);
+  mesh.position.set(at[0], at[1], at[2]);
+  mesh.rotation.y = Math.PI / 2; // Lochachse zeigt in Rollrichtung (x)
+  return mesh;
+}
+
 function buildPart(part) {
   let mesh = null;
   switch (part.type) {
@@ -301,6 +309,9 @@ function buildPart(part) {
       break;
     case "hook":
       mesh = makeHook(part.at, part.r);
+      break;
+    case "arch":
+      mesh = makeArch(part.at, part.r);
       break;
     default:
       console.warn("Unbekannter Baustein:", part.type);
@@ -329,6 +340,11 @@ function partPoints(part) {
   if (part.type === "hook") {
     push(part.at);
     push([part.at[0] + part.r, part.at[1] + part.r, part.at[2]]);
+  }
+  if (part.type === "arch") {
+    push([part.at[0], part.at[1] + part.r, part.at[2]]);
+    push([part.at[0], part.at[1] - part.r, part.at[2]]);
+    push([part.at[0], part.at[1], part.at[2] + part.r]);
   }
   return pts;
 }
@@ -359,6 +375,14 @@ const ballGloss = new THREE.Mesh(
 ballGloss.position.set(-0.16, 0.22, 0.24);
 ball.add(ballGloss);
 
+// Warte-Ring um die Kugel: zeigt, dass sie auf den nächsten Tipp wartet
+const holdRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.68, 0.03, 8, 40),
+  new THREE.MeshBasicMaterial({ color: COLORS.accent, transparent: true, opacity: 0.9 })
+);
+holdRing.visible = false;
+world.add(holdRing);
+
 const pinGroup = new THREE.Group();
 world.add(pinGroup);
 
@@ -386,6 +410,7 @@ const state = {
   pinAxis: new THREE.Vector3(0, 0, 1),
   winTimer: 0,
   seam: null, // weicher Übergang zwischen zwei Fugen
+  holdV: 0, // Geschwindigkeit, mit der die Kugel angehalten wurde
   appear: 0, // Einblend-Fortschritt der Kugel beim Levelstart
 };
 
@@ -440,15 +465,19 @@ function buildPin() {
   }
 }
 
-/** Drehwinkel suchen, bei dem alle Fugen im Bild deckungsgleich sind. */
-function solveAngle(lv) {
-  const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-  const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
-  const pairs = lv.links.map(([a, b]) => {
+/** Fugen-Versätze als Vektoren (Ende der einen Bahn -> Anfang der nächsten). */
+function linkVectors(lv, links) {
+  return links.map(([a, b]) => {
     const from = new THREE.Vector3(...lv.tracks[a].points.at(-1));
     const to = new THREE.Vector3(...lv.tracks[b].points[0]);
     return to.clone().sub(from);
   });
+}
+
+/** Drehwinkel suchen, bei dem alle übergebenen Fugen im Bild deckungsgleich sind. */
+function solveAngle(pairs) {
+  const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+  const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
   if (!pairs.length) return 0;
 
   const cost = (theta) => {
@@ -488,6 +517,24 @@ function solveAngle(lv) {
 }
 
 /**
+ * Lösungs-Drehungen eines Levels.
+ *
+ * Mehrphasige Level (Kugel anhalten, weiterdrehen, weiterrollen) haben für
+ * jede Gruppe von Fugen eine eigene Lösung: `phases[i]` sagt, zu welcher
+ * Phase die i-te Fuge gehört. Normale Level haben genau eine Lösung.
+ */
+function computeSolutions(lv) {
+  if (!lv.phases) return [solveAngle(linkVectors(lv, lv.links))];
+  const last = Math.max(...lv.phases);
+  const out = [];
+  for (let p = 0; p <= last; p++) {
+    const links = lv.links.filter((_, i) => lv.phases[i] === p);
+    out.push(links.length ? solveAngle(linkVectors(lv, links)) : out[out.length - 1] || 0);
+  }
+  return out;
+}
+
+/**
  * Kamera so einstellen, dass das Level in JEDER Drehung ins Bild passt.
  * (Die Lösungsperspektive schiebt die Teile in die Tiefe – dort wäre das
  * Level auf dem Schirm plötzlich sehr klein, deshalb wird über viele
@@ -506,7 +553,8 @@ function fitCamera(lv) {
   const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
   const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
 
-  let rMax = 0;
+  let rMin = Infinity;
+  let rMax = -Infinity;
   let uMin = Infinity;
   let uMax = -Infinity;
   const m = new THREE.Matrix4();
@@ -515,17 +563,22 @@ function fitCamera(lv) {
     m.makeRotationY((i / 24) * Math.PI * 2);
     for (const base of local) {
       p.copy(base).applyMatrix4(m);
-      rMax = Math.max(rMax, Math.abs(p.dot(right)));
+      const r = p.dot(right);
       const u = p.dot(up);
+      rMin = Math.min(rMin, r);
+      rMax = Math.max(rMax, r);
       uMin = Math.min(uMin, u);
       uMax = Math.max(uMax, u);
     }
   }
 
-  const center = new THREE.Vector3().addScaledVector(up, (uMin + uMax) / 2);
+  // Mitte der gedrehten Hülle: das Level wird auch seitlich zentriert
+  const center = new THREE.Vector3()
+    .addScaledVector(right, (rMin + rMax) / 2)
+    .addScaledVector(up, (uMin + uMax) / 2);
 
   const aspect = Math.max(0.3, window.innerWidth / window.innerHeight);
-  const needW = rMax * 2 * 0.94;
+  const needW = (rMax - rMin) * 0.94;
   const needH = (uMax - uMin) * 1.02;
   const size = Math.max(needH, needW / aspect, 7);
 
@@ -546,7 +599,8 @@ function loadLevel(index) {
 
   // Welt leeren (Kugel, Pin, Icons bleiben erhalten)
   for (const child of [...world.children]) {
-    if (child === ball || child === pinGroup || child === handleIcon) continue;
+    if (child === ball || child === pinGroup || child === handleIcon || child === holdRing)
+      continue;
     world.remove(child);
     child.geometry?.dispose?.();
   }
@@ -567,7 +621,8 @@ function loadLevel(index) {
   state.pinTilt = 0;
   state.winTimer = 0;
 
-  lv.solution = solveAngle(lv);
+  lv.solutions = computeSolutions(lv);
+  lv.solution = lv.solutions[0];
   resetBall();
 
   world.rotation.y = lv.solution + (lv.startOffset ?? 0.6);
@@ -577,7 +632,7 @@ function loadLevel(index) {
   document.getElementById("lvlNum").textContent = `Level ${state.index + 1} / ${LEVELS.length}`;
   document.getElementById("lvlName").textContent = lv.name;
   document.getElementById("overlay").classList.add("hidden");
-  showTip("Ziehen dreht die Struktur · Kugel antippen lässt sie rollen");
+  showTip(lv.tip || "Ziehen dreht die Struktur · Kugel antippen lässt sie rollen");
   state.mode = "aim";
 }
 
@@ -589,7 +644,9 @@ function resetBall() {
   state.len = level.curveLens[0];
   state.mode = "aim";
   state.seam = null;
+  state.holdV = 0;
   state.appear = 0;
+  holdRing.visible = false;
   const p = level.curves[0].getPointAt(0);
   ball.position.copy(p);
   ball.quaternion.identity();
@@ -987,7 +1044,7 @@ ovBtn.addEventListener("click", () => {
 document.getElementById("retryBtn").addEventListener("click", () => {
   overlayShown = false;
   resetBall();
-  showTip("Ziehen dreht die Struktur · Kugel antippen lässt sie rollen");
+  showTip(level.tip || "Ziehen dreht die Struktur · Kugel antippen lässt sie rollen");
 });
 
 document.getElementById("hintBtn").addEventListener("click", () => {
@@ -1098,6 +1155,11 @@ let dragging = false;
 let dragId = null;
 let lastX = 0;
 let rotTarget = null;
+let tapMode = "aim";
+let tapX = 0;
+let tapY = 0;
+let tapTime = 0;
+let moved = false;
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -1111,6 +1173,11 @@ function pointerMaybeBall(clientX, clientY) {
 
 canvas.addEventListener("pointerdown", (e) => {
   Sfx.init();
+  tapMode = state.mode;
+  tapX = e.clientX;
+  tapY = e.clientY;
+  tapTime = performance.now();
+  moved = false;
   if (state.mode === "aim" && pointerMaybeBall(e.clientX, e.clientY)) {
     launch();
     return;
@@ -1124,25 +1191,35 @@ canvas.addEventListener("pointerdown", (e) => {
 
 canvas.addEventListener("pointermove", (e) => {
   if (!dragging || e.pointerId !== dragId) return;
+  if (!moved && Math.hypot(e.clientX - tapX, e.clientY - tapY) > 9) moved = true;
   const dx = e.clientX - lastX;
   lastX = e.clientX;
-  world.rotation.y += dx * 0.011;
+  if (moved) world.rotation.y += dx * 0.011;
 });
+
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
 
 function endDrag(e) {
   if (!dragging || (e && e.pointerId !== dragId)) return;
   dragging = false;
   dragId = null;
   snapRotation();
+  // Kurzer Tipp ohne Ziehen: in Stopp-Leveln startet bzw. stoppt er die Kugel
+  if (moved || performance.now() - tapTime > 550) return;
+  if (tapMode === "aim") {
+    if (level.tapToStop) launch();
+  } else if (level.tapToStop) {
+    toggleHold();
+  }
 }
-
-canvas.addEventListener("pointerup", endDrag);
-canvas.addEventListener("pointercancel", endDrag);
 
 /** In der Nähe einer Lösung drehen – weich einrasten. */
 function snapRotation() {
-  const sol = level.solution;
-  const targets = [sol, sol + Math.PI, sol - Math.PI];
+  const targets = [];
+  for (const sol of level.solutions || [level.solution]) {
+    targets.push(sol, sol + Math.PI, sol - Math.PI);
+  }
   let best = null;
   let bestD = Infinity;
   for (const t of targets) {
@@ -1159,10 +1236,36 @@ function snapRotation() {
 function launch() {
   if (state.mode !== "aim") return;
   state.mode = "rolling";
-  state.v = LAUNCH_SPEED;
+  state.v = level.launchSpeed ?? LAUNCH_SPEED;
   state.still = 0;
-  Sfx.roll(LAUNCH_SPEED);
+  Sfx.roll(state.v);
   showTip("");
+}
+
+/** Kugel anhalten – nur in Leveln mit tapToStop. */
+function holdBall() {
+  if (state.mode !== "rolling") return;
+  state.holdV = state.seam ? state.seam.speed : state.v;
+  state.mode = "held";
+  Sfx.roll(0);
+  showTip("Gestoppt – dreh die Struktur, dann tippen zum Weiterrollen");
+}
+
+/** Nach dem Drehen weiterrollen lassen. */
+function resumeBall() {
+  if (state.mode !== "held") return;
+  state.mode = "rolling";
+  state.still = 0;
+  const v = Math.max(2.0, state.holdV);
+  if (state.seam) state.seam.speed = v;
+  else state.v = v;
+  Sfx.roll(v);
+  showTip("");
+}
+
+function toggleHold() {
+  if (state.mode === "rolling") holdBall();
+  else if (state.mode === "held") resumeBall();
 }
 
 /* ------------------------------------------------------ Hauptschleife */
@@ -1188,6 +1291,15 @@ function update(dt) {
     Sfx.roll(state.v);
   } else if (state.mode === "falling") {
     stepFall(dt);
+  } else if (state.mode === "held") {
+    Sfx.roll(0);
+  }
+
+  // Warte-Ring um die Kugel, solange sie auf den nächsten Tipp wartet
+  holdRing.visible = state.mode === "held";
+  if (holdRing.visible) {
+    holdRing.position.copy(ball.position);
+    holdRing.scale.setScalar(1 + Math.sin(now * 4) * 0.06);
   }
 
   updatePin(dt);
@@ -1260,6 +1372,9 @@ window.__ib = {
   state,
   rotation: () => world.rotation.y,
   solution: () => level.solution,
+  solutions: () => level.solutions || [level.solution],
+  hold: holdBall,
+  resume: resumeBall,
   setRotation: (r) => {
     world.rotation.y = r;
     rotTarget = null;

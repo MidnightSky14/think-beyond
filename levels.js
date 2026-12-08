@@ -20,7 +20,7 @@
  * diese Versatzregel einhalten.)
  */
 
-import { EXTRA_LEVELS } from "./levels-extra.js?v=neon8";
+import { EXTRA_LEVELS } from "./levels-extra.js?v=neon10";
 
 export const LEVELS = [
   // ---------------------------------------------------------------- Level 1
