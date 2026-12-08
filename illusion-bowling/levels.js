@@ -20,8 +20,6 @@
  * diese Versatzregel einhalten.)
  */
 
-import { EXTRA_LEVELS } from "./levels-extra.js?v=neon10";
-
 export const LEVELS = [
   // ---------------------------------------------------------------- Level 1
   {
@@ -208,7 +206,4 @@ export const LEVELS = [
     links: [[0, 1], [1, 2]],
     pin: { at: [6.2, 0.28, 0] },
   },
-
-  // ---- 50 erzeugte Level (gen-levels.py), gleiche Fugen-Logik
-  ...EXTRA_LEVELS,
 ];

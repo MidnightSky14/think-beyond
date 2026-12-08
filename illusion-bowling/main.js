@@ -15,7 +15,7 @@
  */
 
 import * as THREE from "three";
-import { LEVELS } from "./levels.js?v=neon10";
+import { LEVELS } from "./levels.js?v=neon11";
 
 /* ---------------------------------------------------------- 1. Konstanten */
 
@@ -1089,7 +1089,7 @@ function renderLevelChips(center = false) {
     levelRow.append(b);
   });
 
-  // Bei 58 Leveln liegt die aktuelle Auswahl sonst außerhalb des Sichtfelds
+  // Bei vielen Leveln liegt die aktuelle Auswahl sonst außerhalb des Sichtfelds
   if (center) {
     const active = levelRow.querySelector(".chip.active");
     if (active) {
